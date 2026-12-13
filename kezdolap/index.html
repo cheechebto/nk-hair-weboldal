@@ -91,6 +91,16 @@ section{padding:90px 0}
 .rev figure{margin:0;padding:26px;border-radius:22px;border:1px solid var(--line);background:var(--surf)}
 .rev blockquote{margin:0 0 14px;font:400 1.3rem/1.4 Fraunces,serif}
 .rev figcaption{color:var(--mut);font-size:.95rem}
+header{position:sticky}
+.gift-dd{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-rows:0fr;transition:grid-template-rows 1.2s cubic-bezier(.22,.7,.2,1);pointer-events:none}
+.gift-dd.open{grid-template-rows:1fr;pointer-events:auto}
+.gd-in{overflow:hidden;min-height:0}
+.gift-dd .wrap{height:auto;display:block;padding-top:14px;padding-bottom:26px}
+.gift-dd .gift{opacity:0;transform:translateY(-14px);transition:opacity 1s .25s,transform 1.1s .25s;box-shadow:0 22px 50px rgba(30,50,42,.18)}
+.gift-dd.open .gift{opacity:1;transform:none}
+.gift-dd:not(.open) a{visibility:hidden;transition:visibility 0s 1.2s}
+nav a#gift-link{cursor:pointer}
+@media(max-width:600px){.gift-dd .gift{padding:36px 22px}}
 .gift{background:var(--ink);color:var(--bg);border-radius:30px;padding:56px 40px;text-align:center}
 .gift .btn{background:var(--bg);color:var(--ink)}
 .gift p{margin-inline:auto}
@@ -105,7 +115,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="#">NK Hair & Head Spa</a>
-<nav><a href="#hajfestes">Fodrászat</a><a href="#headspa">Head Spa</a><a href="#utalvany">Ajándékutalvány</a></nav></div></header>
+<nav><a href="#hajfestes">Fodrászat</a><a href="#headspa">Head Spa</a><a href="#utalvany" id="gift-link" aria-expanded="false" aria-controls="gift-dd">Ajándékutalvány</a></nav></div><div class="gift-dd" id="gift-dd" aria-hidden="true"><div class="gd-in"><div class="wrap"><div class="gift"><h2>Ajándékozz egy órát, ami nyugalmat ad</h2><p>Ajándékutalvány születésnapra, anyák napjára vagy csak úgy. Az érték és a kezelés is megadható.</p><a class="btn" href="https://nkhairandheadspa.hu/ajandekutalvany/">Utalvány vásárlása</a></div></div></div></div></header>
 
 <main>
 <div class="hero"><div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
@@ -143,8 +153,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
 <p class="rv" style="margin-top:26px"><a href="https://www.google.com/maps/?cid=10125608133041306017">Mind az 538 vélemény a Google-on</a></p>
 </div></section>
 
-<section id="utalvany" style="padding-top:0"><div class="wrap"><div class="gift rv">
-<h2>Ajándékozz egy órát, ami nyugalmat ad</h2><p>Ajándékutalvány születésnapra, anyák napjára vagy csak úgy. Az érték és a kezelés is megadható.</p><a class="btn" href="https://nkhairandheadspa.hu/ajandekutalvany/">Utalvány vásárlása</a></div></div></section>
 </main>
 
 <footer><div class="wrap">
@@ -157,6 +165,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
 (function(){
 var rv=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.15});rv.forEach(function(el){io.observe(el)})}else{rv.forEach(function(el){el.classList.add('on')})}
+var gl=document.getElementById('gift-link'),gd=document.getElementById('gift-dd');
+function gT(o){var op=typeof o==='boolean'?o:!gd.classList.contains('open');gd.classList.toggle('open',op);gl.setAttribute('aria-expanded',op);gd.setAttribute('aria-hidden',!op)}
+if(gl&&gd){gl.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();gT()});
+document.addEventListener('click',function(e){if(gd.classList.contains('open')&&!e.target.closest('.gift-dd .gift'))gT(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')gT(false)})}
 var hc=document.getElementById('hs-card'),hp=document.getElementById('hs-panel');
 function hsT(o){var op=typeof o==='boolean'?o:!hp.classList.contains('open');hp.classList.toggle('open',op);hc.setAttribute('aria-expanded',op)}
 if(hc&&hp){hc.addEventListener('click',function(e){if(e.target.closest('a'))return;hsT()});hc.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();hsT()}});
