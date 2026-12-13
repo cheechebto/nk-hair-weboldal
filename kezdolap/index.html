@@ -57,6 +57,22 @@ section{padding:90px 0}
 .ph{aspect-ratio:4/3;display:grid;place-items:center;font-size:.9rem;color:var(--mut);text-align:center;padding:12px;background:linear-gradient(135deg,var(--mist),var(--rose))}
 .card.h .ph{background:linear-gradient(135deg,var(--rose),var(--mist))}
 .card .bd{padding:26px 28px 30px}
+.hs-card{cursor:pointer;transition:box-shadow .3s,transform .3s,opacity .8s ease}
+.hs-card:hover{box-shadow:0 16px 38px rgba(124,154,139,.2)}
+.hs-card:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.hs-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.hs-more{display:inline-flex;align-items:center;gap:9px;font-weight:500;color:var(--mut);font-size:.95rem}
+.hs-more i{width:9px;height:9px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .45s}
+.hs-card[aria-expanded=true] .hs-more i{transform:rotate(225deg) translate(-2px,0)}
+.hs-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .75s cubic-bezier(.2,.7,.2,1),margin .75s;margin-top:0}
+.hs-panel.open{grid-template-rows:1fr;margin-top:22px}
+.hs-in{overflow:hidden;min-height:0}
+.hs-box{background:var(--surf);border:1px solid var(--line);border-radius:26px;padding:44px 40px 40px;opacity:0;transform:translateY(18px);transition:opacity .6s .12s,transform .7s .12s}
+.hs-panel.open .hs-box{opacity:1;transform:none}
+.hs-sec+.hs-sec{margin-top:54px}
+.hs-sec h2{margin-top:0}
+.hs-panel:not(.open) a,.hs-panel:not(.open) button{visibility:hidden}
+@media(max-width:600px){.hs-box{padding:30px 20px}}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s;margin-top:34px}
 @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
 .step{padding:22px;border-radius:20px;background:var(--mist);position:relative}
@@ -106,28 +122,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
 <section id="headspa"><div class="wrap">
 <h2 class="rv">Két módon szépülhetsz nálunk</h2>
 <div class="split">
-<article class="card rv l"><div class="ph">[ fotó: Head Spa kezelőszoba ]</div><div class="bd"><h3>Head Spa</h3><p>Tisztító pakolás, hidromasszázs, nyomáspont-masszázs és egy csésze gyógytea a végén. Haj, fejbőr és idegrendszer egyszerre pihen.</p><a class="btn" href="https://headspadebrecen.salonic.hu/showServices/?placeId=7988&specId=28633">Kezelés foglalása</a></div></article>
+<article class="card rv l hs-card" id="hs-card" role="button" tabindex="0" aria-expanded="false" aria-controls="hs-panel"><div class="ph">[ fotó: Head Spa kezelőszoba ]</div><div class="bd"><h3>Head Spa</h3><p>Tisztító pakolás, hidromasszázs, nyomáspont-masszázs és egy csésze gyógytea a végén. Haj, fejbőr és idegrendszer egyszerre pihen.</p><div class="hs-act"><a class="btn" href="https://headspadebrecen.salonic.hu/showServices/?placeId=7988&specId=28633">Kezelés foglalása</a><span class="hs-more"><span class="t">Részletek és kezelések</span><i aria-hidden="true"></i></span></div></div></article>
 <article class="card h rv r"><div class="ph">[ fotó: fodrászszék, színezés ]</div><div class="bd"><h3>Fodrászat</h3><p>Vágás, balayage, babylights és hajápolás. Először megbeszéljük, mit szeretnél, és csak utána fogunk hozzá.</p><a class="btn ghost" href="https://headspadebrecen.salonic.hu/">Időpont fodrászhoz</a></div></article>
-</div></div></section>
-
-<section style="background:var(--bg);padding-top:0"><div class="wrap">
-<h2 class="rv">Így zajlik egy Head Spa</h2>
-<div class="steps">
-<div class="step rv"><h3>Fejbőrvizsgálat</h3><p>Megnézzük a hajad és a fejbőröd állapotát, aszerint választunk pakolást.</p></div>
-<div class="step rv" style="transition-delay:.12s"><h3>Tisztítás és pakolás</h3><p>Aromás, vegán termékek, gőzöléssel és fejmasszázzsal.</p></div>
-<div class="step rv" style="transition-delay:.24s"><h3>Hidromasszázs</h3><p>Meleg vizes öblítés közben a fejbőröd is kényeztetést kap.</p></div>
-<div class="step rv" style="transition-delay:.36s"><h3>Szárítás és tea</h3><p>Herbateával a kezedben, nyugodtan ülsz, amíg beszárítjuk a hajad.</p></div>
-</div></div></section>
-
-<section id="kezelesek" style="padding-top:20px"><div class="wrap">
-<h2 class="rv">Head Spa kezeléseink</h2>
-<ul class="menu rv">
-<li><a href="https://headspadebrecen.salonic.hu/showServices/?placeId=7988&specId=28633"><span><b>Head Spa nőknek</b><small>egyszemélyes kezelés</small></span><em>Foglalás</em></a></li>
-<li><a href="https://headspadebrecen.salonic.hu/showServices/?placeId=7988&specId=28640"><span><b>Head Spa for Two</b><small>páros élmény barátnőddel, lányoddal vagy édesanyáddal</small></span><em>Foglalás</em></a></li>
-<li><a href="https://headspadebrecen.salonic.hu/showServices/?placeId=7988&specId=28641"><span><b>Head Spa for Couples</b><small>kettesben a pároddal</small></span><em>Foglalás</em></a></li>
-<li><a href="https://headspadebrecen.salonic.hu/showServices/?placeId=7988&specId=34324"><span><b>Head Spa férfiaknak</b><small>egyszemélyes kezelés</small></span><em>Foglalás</em></a></li>
-<li><a href="https://headspadebrecen.salonic.hu/showServices/?placeId=7988&specId=34325"><span><b>Head Spa gyerekkel</b><small>közös program kicsiknek és nagyoknak</small></span><em>Foglalás</em></a></li>
-</ul></div></section>
+</div>
+<div class="hs-panel" id="hs-panel"><div class="hs-in"><div class="hs-box"><div class="hs-sec" id="zajlik"><h2>Így zajlik egy Head Spa</h2><div class="steps"><div class="step"><h3>Fejbőrvizsgálat</h3><p>Megnézzük a hajad és a fejbőröd állapotát, aszerint választunk pakolást.</p></div><div class="step"><h3>Tisztítás és pakolás</h3><p>Aromás, vegán termékek, gőzöléssel és fejmasszázzsal.</p></div><div class="step"><h3>Hidromasszázs</h3><p>Meleg vizes öblítés közben a fejbőröd is kényeztetést kap.</p></div><div class="step"><h3>Szárítás és tea</h3><p>Herbateával a kezedben, nyugodtan ülsz, amíg beszárítjuk a hajad.</p></div></div></div><div class="hs-sec" id="kezelesek"><h2>Head Spa kezeléseink</h2><ul class="menu"><li><a href="https://headspadebrecen.salonic.hu/showServices/?placeId=7988&specId=28633"><span><b>Head Spa nőknek</b><small>egyszemélyes kezelés</small></span><em>Foglalás</em></a></li><li><a href="https://headspadebrecen.salonic.hu/showServices/?placeId=7988&specId=28640"><span><b>Head Spa for Two</b><small>páros élmény barátnőddel, lányoddal vagy édesanyáddal</small></span><em>Foglalás</em></a></li><li><a href="https://headspadebrecen.salonic.hu/showServices/?placeId=7988&specId=28641"><span><b>Head Spa for Couples</b><small>kettesben a pároddal</small></span><em>Foglalás</em></a></li><li><a href="https://headspadebrecen.salonic.hu/showServices/?placeId=7988&specId=34324"><span><b>Head Spa férfiaknak</b><small>egyszemélyes kezelés</small></span><em>Foglalás</em></a></li><li><a href="https://headspadebrecen.salonic.hu/showServices/?placeId=7988&specId=34325"><span><b>Head Spa gyerekkel</b><small>közös program kicsiknek és nagyoknak</small></span><em>Foglalás</em></a></li></ul></div></div></div></div>
+</div></section>
 
 <section class="mom" id="hajfestes"><div class="wrap split">
 <div class="rv l"><div class="ph" style="border-radius:26px">[ fotó: anya és lánya a kezelés közben ]</div></div>
@@ -158,6 +157,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
 (function(){
 var rv=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.15});rv.forEach(function(el){io.observe(el)})}else{rv.forEach(function(el){el.classList.add('on')})}
+var hc=document.getElementById('hs-card'),hp=document.getElementById('hs-panel');
+function hsT(o){var op=typeof o==='boolean'?o:!hp.classList.contains('open');hp.classList.toggle('open',op);hc.setAttribute('aria-expanded',op)}
+if(hc&&hp){hc.addEventListener('click',function(e){if(e.target.closest('a'))return;hsT()});hc.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();hsT()}});
+document.querySelectorAll('a[href="#kezelesek"],a[href="#zajlik"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();hsT(true);setTimeout(function(){document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({behavior:'smooth',block:'start'})},420)})})}
 var rings=document.querySelectorAll('.rings i');
 function sc(){var y=Math.min(window.scrollY/600,1);rings.forEach(function(r,i){r.style.setProperty('--s',(1+y*(.15+i*.12)).toFixed(3))})}
 window.addEventListener('scroll',sc,{passive:true});sc();
