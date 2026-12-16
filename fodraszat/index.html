@@ -56,6 +56,14 @@ nav a:hover,nav a.cur{border-bottom-color:var(--sage)}
 .lb{position:fixed;inset:0;z-index:90;background:rgba(30,46,42,.88);display:none;align-items:center;justify-content:center;padding:24px}
 .lb.open{display:flex}.lb img{max-width:100%;max-height:92vh;border-radius:20px}
 .lb button{position:absolute;top:16px;right:20px;font-size:2rem;color:#fff;background:none;border:0;cursor:pointer}
+.lb button.lx{top:16px;right:20px;left:auto;bottom:auto}
+.lb button.ln{top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);font-size:2.2rem;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 4px;transition:background .25s}
+.lb button.ln:hover{background:rgba(255,255,255,.3)}
+.lb button.lp{left:18px;right:auto}.lb button.lnx{right:18px}
+.lb img{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1);touch-action:pan-y;user-select:none;-webkit-user-drag:none}
+.lb img.out-l{opacity:0;transform:translateX(-60px)}.lb img.out-r{opacity:0;transform:translateX(60px)}
+.lc{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.8);font-size:.9rem;letter-spacing:.08em}
+@media(max-width:620px){.lb button.ln{width:44px;height:44px;font-size:1.8rem}.lb button.lp{left:8px}.lb button.lnx{right:8px}}
 .mission{padding:104px 0;text-align:center;background:linear-gradient(160deg,var(--mist),#F3E4E1);border-top:1px solid var(--line)}
 .mission p{margin:0 auto 1.6em;font:300 clamp(1.4rem,3vw,2rem)/1.45 Fraunces,serif;max-width:30em}
 .mission .r{display:block;margin-top:22px;font-size:.95rem;color:var(--mut)}
@@ -110,7 +118,7 @@ summary::after{content:"+";color:var(--sd)}details[open] summary::after{content:
 <footer><div class="wrap"><span>© 2026 NK Hair & Head Spa Salon | Debrecen, Simonffy utca 33. | <a href="tel:+36706690308">+36 70 669 0308</a></span>
 <span><a href="https://nkhairandheadspa.hu/ajandekutalvany/">Ajándékutalvány</a> · <a href="https://nkhairandheadspa.hu/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a> · <a href="https://nkhairandheadspa.hu/impresszum">Impresszum</a> · <a href="https://nkhairandheadspa.hu/aszf/">ÁSZF</a></span></div></footer>
 
-<div class="lb" id="lb" role="dialog" aria-label="Kép nagyítása"><button aria-label="Bezárás">×</button><img alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-label="Kép nagyítása"><button class="lx" aria-label="Bezárás">×</button><button class="ln lp" aria-label="Előző kép">‹</button><img alt=""><button class="ln lnx" aria-label="Következő kép">›</button><span class="lc" id="lc"></span></div>
 <div class="ov" id="ov"></div>
 <aside class="panel" id="panel" role="dialog" aria-label="Fodrászat árlista" aria-hidden="true"><button class="x" id="px" aria-label="Bezárás">×</button><h2>Fodrászat árlista</h2><div id="pl"></div>
 <p class="note">A festési árak tartalmazzák a szárítást/vágást. 2026.11.02-től érvényes árak!<br>Extra mennyiségű haj festése vagy hajkezelése esetén 5.000–15.000 Ft felár kerül felszámításra.<br>A fonás szolgáltatás mosást és szárítást nem tartalmaz.</p></aside>
@@ -157,8 +165,17 @@ if(!e.isIntersecting){if(f.classList.contains('on')){f.style.transition='none';f
 if(e.intersectionRatio>=.12&&!f.classList.contains('on')){var cols=getComputedStyle(g).gridTemplateColumns.split(' ').length,idx=Array.prototype.indexOf.call(figs,f);f.style.transitionDelay=((idx%cols)*130)+'ms';f.classList.add('on')}})},{threshold:[0,.12]});
 Array.prototype.forEach.call(figs,function(f){io.observe(f)})}else{Array.prototype.forEach.call(figs,function(f){f.classList.add('on')})}
 var lb=document.getElementById('lb'),li=lb.querySelector('img');
-g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;li.src=b.dataset.full;lb.classList.add('open')});
-lb.onclick=function(){lb.classList.remove('open')};
+var lc=document.getElementById('lc'),ci=0,busy=false;
+function lbShow(i,d){var n=N.length;i=(i+n)%n;if(d&&li.src){if(busy)return;busy=true;li.classList.add(d>0?'out-l':'out-r');setTimeout(function(){ci=i;li.src=g.children[i].querySelector('button').dataset.full;lc.textContent=(i+1)+' / '+n;li.classList.remove('out-l','out-r');li.classList.add(d>0?'out-r':'out-l');void li.offsetWidth;li.classList.remove('out-r','out-l');busy=false},230)}else{ci=i;li.src=g.children[i].querySelector('button').dataset.full;lc.textContent=(i+1)+' / '+n}
+var q=g.children[(i+1)%n].querySelector('button').dataset.full,im2=new Image();im2.src=q}
+g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;lbShow(Array.prototype.indexOf.call(g.children,b.parentNode),0);lb.classList.add('open')});
+lb.querySelector('.lp').onclick=function(e){e.stopPropagation();lbShow(ci-1,-1)};
+lb.querySelector('.lnx').onclick=function(e){e.stopPropagation();lbShow(ci+1,1)};
+lb.querySelector('.lx').onclick=function(e){e.stopPropagation();lb.classList.remove('open')};
+lb.onclick=function(e){if(e.target===li){var r=li.getBoundingClientRect();if(e.clientX>r.left+r.width/2)lbShow(ci+1,1);else lbShow(ci-1,-1);return}lb.classList.remove('open')};
+var tx=null;lb.addEventListener('pointerdown',function(e){if(e.target===li)tx=e.clientX});
+lb.addEventListener('pointerup',function(e){if(tx===null)return;var dx=e.clientX-tx;tx=null;if(Math.abs(dx)>50){li.dataset.sw=1;setTimeout(function(){delete li.dataset.sw},50);if(dx<0)lbShow(ci+1,1);else lbShow(ci-1,-1)}});
+lb.addEventListener('click',function(e){if(li.dataset.sw){e.stopImmediatePropagation()}},true);
 var P={'Vágás / Szárítás':['Női hajvágás|12.000 Ft','Női kreatív vágás|14.500 Ft','Butterfly hajvágás|16.000 Ft','Gyerek hajvágás (3–8 éves korig mosás nélkül)|5.000 Ft','Gyerek hajvágás (8–12 éves korig mosás nélkül)|8.000 Ft','Gyerek hajvágás (8–12 éves korig mosással)|9.000 Ft','Mosás – szárítás|8.500 Ft','Mosás – szárítás póthajjal|10.000 Ft','Mosás – szárítás póthajjal és hullámosítás|11.000 Ft','Hullámosítás mosás nélkül|6.000 Ft','Mosás – szárítás és hullámosítás|9.000 Ft'],
 'Festés':['Tőfestés – szárítás|21.000–25.000 Ft','Tőfestés – vágás|22.000–26.000 Ft','Tőfestés – hajkezelés – szárítás|28.000–32.000 Ft','Tőfestés – hajkezelés – vágás|30.000–34.000 Ft','Tőfestés – árnyalás – szárítás (teljes festés)|24.000–32.000 Ft','Tőfestés – árnyalás – vágás – szárítás (teljes festés)|26.000–34.000 Ft','Tőfestés – árnyalás – kezelés – vágás|34.000–42.000 Ft','Árnyalás – vágás – szárítás|22.000–27.000 Ft','Árnyalás – kezelés – szárítás|29.000–34.000 Ft','Árnyalás – kezelés – vágás|32.000–37.000 Ft'],
 'Szőkítések':['Balayage|40.000–50.000 Ft','Babylights / melírtechnikák|42.000–60.000 Ft','Lowlights szárítással|20.000–27.000 Ft','Lowlights vágással|22.000–30.000 Ft','Face framing – árnyalás – szárítás|20.000–24.000 Ft','Face framing – árnyalás – vágás|22.000–27.000 Ft'],
@@ -183,7 +200,7 @@ document.getElementById('bb').onclick=bkReset;
 document.getElementById('bl').addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!EMBED)return;e.preventDefault();var f=document.getElementById('bf');document.getElementById('bl').hidden=true;f.hidden=false;f.innerHTML='<iframe class="bf" src="'+a.dataset.u+'" title="Időpontfoglalás"></iframe><p class="note"><a href="'+a.dataset.u+'" target="_blank" rel="noopener">Megnyitás új lapon</a></p>'});
 document.getElementById('bk').onclick=function(e){e.preventDefault();sp(false);bkReset();sb(true)};
 document.getElementById('px').onclick=document.getElementById('bx').onclick=ov.onclick=function(){sp(false);sb(false)};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){sp(false);sb(false);lb.classList.remove('open')}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){sp(false);sb(false);lb.classList.remove('open')}if(lb.classList.contains('open')){if(e.key==='ArrowRight')lbShow(ci+1,1);if(e.key==='ArrowLeft')lbShow(ci-1,-1)}});
 var mb=document.getElementById('mb'),nv=document.getElementById('nav');mb.onclick=function(){var o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
 })();
 </script>
