@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szalon – NK Hair &amp; Head Spa Debrecen</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF3F1;--bg2:#F3E5E2;--ink:#2F4A44;--mut:#6B807A;--sage:#9DB8AB;--sd:#557569;--mist:#E4EDE8;--rose:#EED9D5;--line:#EADAD6;--acc:#7D6468}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.75 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.5rem,5.6vw,4.2rem)}h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+p{margin:0 0 1em;max-width:58ch}a{color:inherit}
+:focus-visible{outline:2px solid var(--sd);outline-offset:3px;border-radius:8px}
+section{padding:96px 0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.eyebrow{font:500 .78rem Figtree,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--sd);margin-bottom:1.2rem}
+.btn{display:inline-block;cursor:pointer;font:500 .95rem Figtree,sans-serif;letter-spacing:.04em;padding:12px 28px;border-radius:999px;background:var(--sd);color:#fff;border:1px solid var(--sd);text-decoration:none;box-shadow:0 12px 26px -16px rgba(85,117,105,.8);transition:background .3s,transform .3s}
+.btn:hover{transform:translateY(-1px);background:#4A6A5E}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--sage);box-shadow:none}.btn.o:hover{background:rgba(157,184,171,.18)}
+header{position:sticky;top:0;z-index:50;background:rgba(250,243,241,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
+.logo{font:300 1.35rem Fraunces,serif;letter-spacing:.03em;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:30px;align-items:center}
+nav a{text-decoration:none;font:500 .78rem Figtree,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s}
+nav a:hover,nav a.cur{border-bottom-color:var(--sage)}
+.acts{display:flex;gap:10px;align-items:center}.acts .btn{padding:9px 22px;font-size:.88rem}
+#mb{display:none}
+@media(max-width:980px){nav{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:flex-start;padding:18px 24px;background:var(--bg);border-bottom:1px solid var(--line)}nav.open{display:flex}#mb{display:inline-block}}
+@media(max-width:520px){header .wrap{padding:0 14px;gap:8px}.logo{font-size:.82rem;letter-spacing:0}.acts{gap:5px}.acts .btn{padding:7px 10px;font-size:.74rem;letter-spacing:0}}
+.intro{position:relative;overflow:hidden;padding:100px 0 110px;background:radial-gradient(60% 70% at 88% 18%,rgba(157,184,171,.32),transparent 62%),radial-gradient(55% 60% at 8% 95%,rgba(238,217,213,.95),transparent 66%),var(--bg)}
+.intro::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 86% 46%,transparent 0 74px,rgba(157,184,171,.3) 75px 76px);-webkit-mask-image:radial-gradient(circle at 86% 46%,#000,transparent 62%);mask-image:radial-gradient(circle at 86% 46%,#000,transparent 62%);pointer-events:none}
+.intro .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}
+@media(max-width:860px){.intro .wrap{grid-template-columns:1fr;gap:60px}}
+.intro p{color:var(--mut)}
+.frame{position:relative;max-width:460px;justify-self:center;width:100%;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.frame.drag{cursor:grabbing}
+.frame::before{content:"";position:absolute;inset:20px -18px -20px 18px;border:1px solid var(--sage);border-radius:42px;opacity:.75}
+.frame::after{content:"";position:absolute;width:58%;aspect-ratio:1;left:-14%;top:-10%;border-radius:50%;background:radial-gradient(circle at 40% 40%,var(--rose),transparent 70%);z-index:0}
+.stage{position:relative;z-index:1;aspect-ratio:4/5;overflow:hidden;border-radius:38px;background:linear-gradient(135deg,var(--mist),var(--rose));box-shadow:0 36px 60px -34px rgba(47,74,68,.5),0 0 0 6px rgba(255,255,255,.55)}
+.stage img{pointer-events:none;-webkit-user-drag:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateX(100%);transition:transform .8s cubic-bezier(.65,0,.25,1)}
+.dots{pointer-events:none;position:absolute;z-index:3;left:0;right:0;bottom:22px;display:flex;gap:8px;justify-content:center}
+.dots button{pointer-events:auto;width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.65);cursor:pointer;transition:width .35s}
+.dots button.on{width:24px;border-radius:7px;background:#fff}
+.works{background:linear-gradient(180deg,var(--bg),#F6E9E6 50%,var(--mist))}
+.works .head{max-width:640px;margin-bottom:56px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:620px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+.grid figure{margin:0;opacity:0;transform:translateX(-80px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.grid figure.on{opacity:1;transform:none}
+.grid button{display:block;width:100%;padding:0;border:0;cursor:zoom-in;border-radius:28px;overflow:hidden;aspect-ratio:400/516;background:linear-gradient(135deg,var(--mist),var(--rose));box-shadow:0 24px 40px -30px rgba(47,74,68,.5),0 0 0 5px rgba(255,255,255,.6)}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.grid button:hover img{transform:scale(1.05)}
+@media(min-width:621px){.grid figure:nth-child(even){margin-top:36px}}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(30,46,42,.88);display:none;align-items:center;justify-content:center;padding:24px}
+.lb.open{display:flex}.lb img{max-width:100%;max-height:92vh;border-radius:20px}
+.lb button{position:absolute;top:16px;right:20px;font-size:2rem;color:#fff;background:none;border:0;cursor:pointer}
+.vq{padding:96px 0;background:var(--bg)}
+.vqg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+@media(max-width:860px){.vqg{grid-template-columns:1fr}}
+.vq blockquote{margin:0;padding:34px 30px;border-radius:26px;background:linear-gradient(135deg,var(--mist),#F3E4E1);border:1px solid var(--line);font:300 1.18rem/1.55 Fraunces,serif;color:var(--ink);position:relative;opacity:0;transform:translateX(-60px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.vq blockquote.on{opacity:1;transform:none}
+.vq .r{display:block;margin-top:26px;font-size:.95rem;color:var(--mut)}
+.loc{margin:0 auto 28px;display:flex;flex-direction:column;gap:4px;color:var(--mut)}
+.loc b{font:400 1.2rem Fraunces,serif;color:var(--ink)}
+.mission .btn+.btn{margin-left:10px}
+.mission{padding:104px 0;text-align:center;background:linear-gradient(160deg,var(--mist),#F3E4E1);border-top:1px solid var(--line)}
+.mission p{margin:0 auto 1.6em;font:300 clamp(1.4rem,3vw,2rem)/1.45 Fraunces,serif;max-width:30em}
+.mission .r{display:block;margin-top:22px;font-size:.95rem;color:var(--mut)}
+footer{padding:40px 0;color:var(--mut);font-size:.92rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+main h2::after{content:"";display:block;width:44px;height:1px;margin-top:.5em;background:var(--sage)}
+.mission h2::after{display:none}
+.ov{position:fixed;inset:0;z-index:70;background:rgba(47,74,68,.28);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s}.ov.open{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(460px,100%);background:var(--bg);padding:32px 26px 44px;overflow-y:auto;border-radius:28px 0 0 28px;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.panel.open{transform:none;box-shadow:-24px 0 60px -30px rgba(47,74,68,.4)}
+.panel h2{font-size:1.9rem}.panel .x{position:absolute;top:14px;right:20px;border:0;background:none;font-size:2rem;cursor:pointer;color:var(--ink)}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font:300 1.35rem Fraunces,serif;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--sd)}details[open] summary::after{content:"–"}
+.row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:.98rem;line-height:1.4}.row b{font-weight:500;white-space:nowrap;color:var(--acc)}
+.note{font-size:.85rem;color:var(--mut);line-height:1.55;margin-top:16px}
+.opt{display:block;width:100%;text-align:left;padding:22px 24px;margin:0 0 14px;border-radius:26px;border:1px solid var(--line);background:rgba(255,255,255,.7);cursor:pointer;font:inherit;color:inherit;transition:transform .3s,box-shadow .3s,border-color .3s}
+.opt b{display:block;font:300 1.55rem Fraunces,serif;margin-bottom:4px}.opt span{color:var(--mut);font-size:.95rem;line-height:1.5}
+.opt:hover{border-color:var(--sage);transform:translateY(-2px);box-shadow:0 22px 38px -28px rgba(47,74,68,.55)}
+.sv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s,background .3s}
+.sv:first-child{border-top:1px solid var(--line)}.sv:hover{padding-left:12px;background:rgba(157,184,171,.14)}
+.sv b{font:300 1.3rem Fraunces,serif;display:block}.sv small{display:block;color:var(--mut);font-size:.88rem;line-height:1.4}.sv em{font-style:normal;color:var(--sd);font-weight:500;white-space:nowrap}
+.back{border:0;background:none;color:var(--sd);cursor:pointer;font:500 .9rem Figtree,sans-serif;padding:0;margin:0 0 14px}
+.bkinfo{margin-top:34px}.bf{width:100%;height:68vh;border:0;border-radius:20px;background:#fff}
+#bpanel .eyebrow{margin-bottom:.8rem}#bpanel h2::after{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.grid figure,.tc,.vq blockquote{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../kezdolap/">NK Hair & Head Spa</a>
+<nav id="nav"><a href="../kezdolap/">Kezdőlap</a><a href="../fodraszat/">Fodrászat</a><a href="../headspa/">Head Spa</a><a class="cur" href="./">Szalon</a><a href="../ajandekutalvany/">Ajándékutalvány</a></nav>
+<div class="acts"><a class="btn" id="bk" href="https://headspadebrecen.salonic.hu/">Időpontfoglalás</a><button class="btn o" id="mb" aria-label="Menü" aria-expanded="false">Menü</button></div></div></header>
+
+<main>
+<section class="intro"><div class="wrap">
+<div><div class="eyebrow">NK Hair &amp; Head Spa</div><h1>Szalon Debrecen</h1>
+<p>Igényes, szép szalon barátságos hangulattal, Debrecen belvárosában. Egy fedél alatt vár a fodrászat és a japán inspirációjú Head Spa: nyugodt légkör, vegán termékek, aromaterápia, halk zene és lágy fények. Tulajdonosunk, Kelemen Nikolett, sok képzéssel és oktatói múlttal hozta létre a szalont azért, hogy nálunk valóban kikapcsolódhass.</p></div>
+<div class="frame"><div class="stage" id="stage"></div><div class="dots" id="dots"></div></div>
+</div></section>
+
+<section class="works" id="szalon"><div class="wrap">
+<div class="head"><h2>Ismerd meg a szalont</h2>
+<p>Modern, tiszta és kellemes környezet, ahol a figyelem a részleteken és a nyugalmon van: a természetes anyagokon, az aromaterápián, a halk zenén és a megfelelő fényeken.</p></div>
+<div class="grid" id="grid"></div></div></section>
+
+<section class="vq"><div class="wrap"><h2>Vendégeink mondták</h2>
+<div class="vqg"><blockquote>Nagyon kedves és rugalmas csapat modern, tiszta és kellemes környezetben.</blockquote>
+<blockquote>Évek óta járok hozzájuk, és csak ajánlani tudom a csapatot! Profi csapat, minőségi termékek és igényes szalon!</blockquote>
+<blockquote>Mindig profi munkát végeznek, és teljesen megbízom bennük.</blockquote></div>
+<a class="r" href="https://maps.google.com/?cid=10125608133041306017">5.0 értékelés, 538 vélemény a Google-on</a></div></section>
+
+<section class="mission"><div class="wrap">
+<p>Küldetésünk itt, az NK Hair and Head Spa-ban, hogy a legjobb minőségű fodrászati szolgáltatásokat és termékeket kínáljunk színvonalas és barátságos környezetben.</p>
+<div class="loc"><b>Itt találsz meg</b><span>Debrecen, Simonffy utca 33.</span><a href="tel:+36706690308">+36 70 669 0308</a></div>
+<a class="btn" href="https://headspadebrecen.salonic.hu/">Időpontfoglalás</a> <a class="btn o" href="https://maps.google.com/?cid=10125608133041306017">Útvonal a szalonhoz</a></div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 NK Hair & Head Spa Salon | Debrecen, Simonffy utca 33. | <a href="tel:+36706690308">+36 70 669 0308</a></span>
+<span><a href="https://nkhairandheadspa.hu/ajandekutalvany/">Ajándékutalvány</a> · <a href="https://nkhairandheadspa.hu/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a> · <a href="https://nkhairandheadspa.hu/impresszum">Impresszum</a> · <a href="https://nkhairandheadspa.hu/aszf/">ÁSZF</a></span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Kép nagyítása"><button aria-label="Bezárás">×</button><img alt=""></div>
+<div class="ov" id="ov"></div>
+<aside class="panel" id="bpanel" role="dialog" aria-label="Időpontfoglalás" aria-hidden="true"><button class="x" id="bx" aria-label="Bezárás">×</button>
+<div class="eyebrow">Időpontfoglalás</div>
+<div id="bk1"><h2>Mivel szeretnél kezdeni?</h2>
+<button class="opt" data-k="hs"><b>Head Spa</b><span>Fejbőr- és hajfürdő rituálék, egyedül vagy kettesben</span></button>
+<button class="opt" data-k="fod"><b>Fodrászat</b><span>Vágás, festés, szőkítés és hajkezelések</span></button></div>
+<div id="bk2" hidden><button class="back" id="bb">← Vissza</button><h2 id="bt"></h2><div id="bl"></div><div id="bf" hidden></div></div>
+<div class="bkinfo"><details><summary>Vendégtájékoztató</summary><p class="note">[A szöveg beillesztése következik]</p></details><details><summary>Head Spa házirend</summary><p class="note">[A szöveg beillesztése következik]</p></details></div></aside>
+
+<script>
+(function(){
+var U='https://nkhairandheadspa.hu/wp-content/uploads/2024/';
+var S=['nk-hair-headspa-debrecen4','nk-hair-headspa-debrecen','nk-hair-headspa-debrecen9','nk-hair-headspa-debrecen1','kelemen-nikolett-nk-hair','nk-hair-headspa-debrecen8','nk-hair-headspa-debrecen6'];
+var st=document.getElementById('stage'),dt=document.getElementById('dots'),im=[],db=[],cur=0,tm;
+S.forEach(function(n,i){var a=document.createElement('img');a.src=U+'02/'+n+'.jpg';a.alt=n.indexOf('kelemen')>-1?'Kelemen Nikolett':'NK Hair & Head Spa Debrecen';if(i)a.loading='lazy';st.appendChild(a);im.push(a);
+var b=document.createElement('button');b.setAttribute('aria-label',(i+1)+'. kép');b.onclick=function(){go(i);auto()};dt.appendChild(b);db.push(b)});
+function place(k,x,a){var e=im[k];e.style.transition=a?'':'none';e.style.transform='translateX('+x+')'}
+function go(i,d){if(i===cur)return;d=d||(i>cur?1:-1);var o=cur;place(i,(d*100)+'%',false);void im[i].offsetWidth;place(o,(-d*100)+'%',true);place(i,'0%',true);db[o].classList.remove('on');db[i].classList.add('on');cur=i}
+function auto(){clearInterval(tm);tm=setInterval(function(){go((cur+1)%S.length,1)},5200)}
+place(0,'0%',false);db[0].classList.add('on');auto();
+var fr=document.querySelector('.frame'),sx=0,dx=0,dg=false,pid=0,nb=-1,L=S.length;
+fr.setAttribute('tabindex','0');fr.setAttribute('aria-label','Képváltó: kattints a kép jobb vagy bal oldalára, vagy húzd');
+fr.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;dg=true;sx=e.clientX;dx=0;pid=e.pointerId;clearInterval(tm);fr.classList.add('drag')});
+fr.addEventListener('pointermove',function(e){if(!dg)return;dx=e.clientX-sx;if(Math.abs(dx)<=6)return;if(!fr.hasPointerCapture(pid))fr.setPointerCapture(pid);
+var t=dx<0?(cur+1)%L:(cur-1+L)%L;if(t!==nb){if(nb>-1)place(nb,'100%',false);nb=t}
+place(cur,dx+'px',false);place(nb,'calc('+(dx<0?100:-100)+'% + '+dx+'px)',false)});
+function end(e){if(!dg)return;dg=false;fr.classList.remove('drag');
+if(Math.abs(dx)<=6){if(e.type==='pointerup'){var r=fr.getBoundingClientRect(),right=e.clientX>r.left+r.width/2;go(right?(cur+1)%L:(cur-1+L)%L,right?1:-1)}auto();return}
+var d=dx<0?1:-1;
+if(Math.abs(dx)>50&&nb>-1){place(cur,(-d*100)+'%',true);place(nb,'0%',true);db[cur].classList.remove('on');db[nb].classList.add('on');cur=nb}
+else{place(cur,'0%',true);if(nb>-1)place(nb,(dx<0?100:-100)+'%',true)}
+nb=-1;dx=0;auto()}
+fr.addEventListener('pointerup',end);fr.addEventListener('pointercancel',end);
+fr.addEventListener('mouseenter',function(){clearInterval(tm)});fr.addEventListener('mouseleave',function(){if(!dg)auto()});
+fr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go((cur+1)%L,1);auto()}if(e.key==='ArrowLeft'){go((cur-1+L)%L,-1);auto()}});
+var N=['nk-hair-headspa-debrecen4','nk-hair-headspa-debrecen1','nk-hair-headspa-debrecen','nk-hair-headspa-debrecen9','nk-hair-headspa-debrecen6','nk-hair-headspa-debrecen10','nk-hair-headspa-debrecen8','kelemen-nikolett-nk-hair','headspadebrecen1','headspadebrecen4','headspadebrecen3','head-spa-debrecen5','head-spa-debrecen1','headspadebrecen2','head-spa-debrecen3','head-spa-debrecen6'],g=document.getElementById('grid');
+N.forEach(function(n){var f=document.createElement('figure'),b=document.createElement('button'),i=document.createElement('img');
+i.src=U+'02/'+n+'.jpg';i.alt='NK Hair & Head Spa Salon Debrecen';i.loading='lazy';b.setAttribute('aria-label','Kép nagyítása');b.dataset.full=U+'02/'+n+'.jpg';b.appendChild(i);f.appendChild(b);g.appendChild(f)});
+var figs=g.children;
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var f=e.target;
+if(!e.isIntersecting){if(f.classList.contains('on')){f.style.transition='none';f.style.transitionDelay='0ms';f.classList.remove('on');void f.offsetWidth;f.style.transition=''}return}
+if(e.intersectionRatio>=.12&&!f.classList.contains('on')){var cols=getComputedStyle(g).gridTemplateColumns.split(' ').length,idx=Array.prototype.indexOf.call(figs,f);f.style.transitionDelay=((idx%cols)*130)+'ms';f.classList.add('on')}})},{threshold:[0,.12]});
+Array.prototype.forEach.call(figs,function(f){io.observe(f)})}else{Array.prototype.forEach.call(figs,function(f){f.classList.add('on')})}
+var bq=document.querySelectorAll('.vq blockquote');
+if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){var q=e.target;if(e.isIntersecting){q.style.transitionDelay=(Array.prototype.indexOf.call(bq,q)*160)+'ms';q.classList.add('on')}else if(q.classList.contains('on')){q.style.transition='none';q.style.transitionDelay='0ms';q.classList.remove('on');void q.offsetWidth;q.style.transition=''}})},{threshold:.2});Array.prototype.forEach.call(bq,function(q){io2.observe(q)})}else{Array.prototype.forEach.call(bq,function(q){q.classList.add('on')})}
+var lb=document.getElementById('lb'),li=lb.querySelector('img');
+g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;li.src=b.dataset.full;lb.classList.add('open')});
+lb.onclick=function(){lb.classList.remove('open')};
+var ov=document.getElementById('ov');
+var bp=document.getElementById('bpanel');function sb(o){bp.classList.toggle('open',o);ov.classList.toggle('open',o);bp.setAttribute('aria-hidden',!o)}
+
+var BKD={hs:{t:'Head Spa',l:[['Head Spa nőknek','egyszemélyes kezelés',28633],['Head Spa for Two','páros élmény barátnőddel, lányoddal vagy édesanyáddal',28640],['Head Spa for Couples','kettesben a pároddal',28641],['Head Spa férfiaknak','egyszemélyes kezelés',34324],['Head Spa gyerekeknek','9–14 éves gyerekeknek, egyedül vagy szülővel',34325]]},fod:{t:'Fodrászat',l:[]}};
+var SAL='https://headspadebrecen.salonic.hu/',EMBED=false;
+function bkShow(k){var d=BKD[k],h='';document.getElementById('bk1').hidden=true;document.getElementById('bk2').hidden=false;document.getElementById('bf').hidden=true;
+document.getElementById('bt').textContent=d.t==='Head Spa'?'Melyik kezelést választod?':'Fodrászat';
+if(d.l.length){h=d.l.map(function(x){return '<a class="sv" target="_blank" rel="noopener" data-u="'+SAL+'showServices/?placeId=7988&specId='+x[2]+'" href="'+SAL+'showServices/?placeId=7988&specId='+x[2]+'"><span><b>'+x[0]+'</b><small>'+x[1]+'</small></span><em>Tovább →</em></a>'}).join('')}
+else{h='<p>A fodrászati szolgáltatásokat a következő lépésben választhatod ki, és ott láthatod a szabad időpontokat.</p><p><a class="btn" target="_blank" rel="noopener" data-u="'+SAL+'" href="'+SAL+'">Tovább a foglaláshoz</a></p>'}
+document.getElementById('bl').hidden=false;document.getElementById('bl').innerHTML=h}
+function bkReset(){document.getElementById('bk1').hidden=false;document.getElementById('bk2').hidden=true;document.getElementById('bf').hidden=true}
+Array.prototype.forEach.call(document.querySelectorAll('#bk1 .opt'),function(b){b.onclick=function(){bkShow(b.dataset.k)}});
+document.getElementById('bb').onclick=bkReset;
+document.getElementById('bl').addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!EMBED)return;e.preventDefault();var f=document.getElementById('bf');document.getElementById('bl').hidden=true;f.hidden=false;f.innerHTML='<iframe class="bf" src="'+a.dataset.u+'" title="Időpontfoglalás"></iframe><p class="note"><a href="'+a.dataset.u+'" target="_blank" rel="noopener">Megnyitás új lapon</a></p>'});
+document.getElementById('bk').onclick=function(e){e.preventDefault();bkReset();sb(true)};
+document.getElementById('bx').onclick=ov.onclick=function(){sb(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){sb(false);lb.classList.remove('open')}});
+var mb=document.getElementById('mb'),nv=document.getElementById('nav');mb.onclick=function(){var o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+})();
+</script>
+</body>
+</html>

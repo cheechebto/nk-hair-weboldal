@@ -8,7 +8,7 @@ Privát tároló az nkhairandheadspa.hu megújított oldalaihoz. Az éles oldal 
 | `fodraszat/` | Hair Salon Debrecen | kész, lágy rózsaszín-zöld stílus |
 | `headspa/` | Head Spa (3D forgó Oway üveg, vízanimáció) | kész |
 | `ajandekutalvany/` | Ajándékutalvány | kész, a vásárlás a meglévő WordPress-oldalakra mutat |
-| `szalon/` | Szalon | még nem készült el |
+| `szalon/` | Szalon | első változat kész |
 
 Minden oldal egyetlen önálló `index.html` fájl. Az időpontfoglalás a Salonic rendszerre mutat.
 
@@ -18,3 +18,4 @@ Minden oldal egyetlen önálló `index.html` fájl. Az időpontfoglalás a Salon
 - [Fodrászat](https://cheechebto.github.io/nk-hair-weboldal/fodraszat/)
 - [Head Spa](https://cheechebto.github.io/nk-hair-weboldal/headspa/)
 - [Ajándékutalvány](https://cheechebto.github.io/nk-hair-weboldal/ajandekutalvany/)
+- [Szalon](https://cheechebto.github.io/nk-hair-weboldal/szalon/)
