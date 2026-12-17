@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F5F8F6;--surf:#FFFFFF;--ink:#16302D;--mut:#4C625E;--sage:#7FA394;--mist:#DCE8E3;--rose:#EBCFCB;--cta:#6B3F57;--ctat:#fff;--line:#C9D8D2;
+:root{--rr:#DDB1AC;--bg:#F5F8F6;--surf:#FFFFFF;--ink:#16302D;--mut:#4C625E;--sage:#7FA394;--mist:#DCE8E3;--rose:#EBCFCB;--cta:#6B3F57;--ctat:#fff;--line:#C9D8D2;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0F1C1A;--surf:#16282560;--ink:#EAF2EF;--mut:#A9BDB7;--mist:#1B312D;--rose:#3A2A2C;--cta:#E7B9D0;--ctat:#2A1420;--line:#2C4540}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0F1C1A;--surf:#16282560;--ink:#EAF2EF;--mut:#A9BDB7;--mist:#1B312D;--rose:#3A2A2C;--cta:#E7B9D0;--ctat:#2A1420;--line:#2C4540}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rr:#A87F96;color-scheme:dark;--bg:#0F1C1A;--surf:#16282560;--ink:#EAF2EF;--mut:#A9BDB7;--mist:#1B312D;--rose:#3A2A2C;--cta:#E7B9D0;--ctat:#2A1420;--line:#2C4540}}
+:root[data-theme="dark"]{--rr:#A87F96;color-scheme:dark;--bg:#0F1C1A;--surf:#16282560;--ink:#EAF2EF;--mut:#A9BDB7;--mist:#1B312D;--rose:#3A2A2C;--cta:#E7B9D0;--ctat:#2A1420;--line:#2C4540}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden}
@@ -34,7 +34,8 @@ nav .btn{padding:10px 22px}
 .hero{position:relative;min-height:88vh;display:grid;align-items:center;overflow:hidden;background:linear-gradient(160deg,var(--mist),var(--bg) 70%)}
 .rings{position:absolute;right:-12%;top:50%;width:min(80vw,760px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
 .rings i{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--sage);opacity:.55;transform:scale(var(--s));transition:transform .15s linear}
-.rings i:nth-child(1){--k:.2}.rings i:nth-child(2){--k:.4}.rings i:nth-child(3){--k:.6}.rings i:nth-child(4){--k:.8}.rings i:nth-child(5){--k:1}
+.rings i:nth-child(1){--k:.1667}.rings i:nth-child(2){--k:.3333}.rings i:nth-child(3){--k:.5}.rings i:nth-child(4){--k:.6667}.rings i:nth-child(5){--k:.8333}.rings i:nth-child(6){--k:1}
+.rings i.rr{border-color:var(--rr);opacity:1}
 .rings i{inset:calc((1 - var(--k)) * 50%)}
 .rings b{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--rose),transparent 70%);opacity:.9}
 .hero .wrap{position:relative;padding-top:60px;padding-bottom:60px}
@@ -140,7 +141,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
 <nav><a href="../fodraszat/">Fodrászat</a><a href="../headspa/">Head Spa</a><a href="#utalvany" id="gift-link" aria-expanded="false" aria-controls="gift-dd">Ajándékutalvány</a></nav></div><div class="gift-dd" id="gift-dd" aria-hidden="true"><div class="gd-in"><div class="wrap"><div class="gift"><h2>Ajándékozz egy órát, ami nyugalmat ad</h2><p>Ajándékutalvány születésnapra, anyák napjára vagy csak úgy. Az érték és a kezelés is megadható.</p><a class="btn" href="https://nkhairandheadspa.hu/ajandekutalvany/">Utalvány vásárlása</a></div></div></div></div></header>
 
 <main>
-<div class="hero"><div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+<div class="hero"><div class="rings" aria-hidden="true"><i></i><i></i><i></i><i class="rr"></i><i></i><i></i><b></b></div>
 <div class="wrap"><h1 class="in">Egy óra, ami<br>csak rólad szól.</h1>
 <p class="lead in">Fodrászat és japán inspirációjú Head Spa Debrecen belvárosában: aromaterápia, fejbőrmasszázs és olyan haj, amit szívesen viselsz. Nálunk nincs sietség: egy csendes, nyugodt térben először meghallgatunk, és csak utána kezdünk dolgozni. Hogy akár egy órára, akár egy egész délutánra érkezel, a figyelem és a gondoskodás végig a tiéd.</p></div></div>
 
