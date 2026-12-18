@@ -19,7 +19,7 @@ section{padding:96px 0}
 .btn{display:inline-block;cursor:pointer;font:500 .95rem Figtree,sans-serif;letter-spacing:.04em;padding:12px 28px;border-radius:999px;background:var(--sd);color:#fff;border:1px solid var(--sd);text-decoration:none;box-shadow:0 12px 26px -16px rgba(85,117,105,.8);transition:background .3s,transform .3s}
 .btn:hover{transform:translateY(-1px);background:#4A6A5E}
 .btn.o{background:transparent;color:var(--ink);border:1px solid var(--sage);box-shadow:none}.btn.o:hover{background:rgba(157,184,171,.18)}
-header{position:sticky;top:0;z-index:50;background:rgba(250,243,241,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;background:rgba(250,243,241,.96);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
 .logo{font:300 1.35rem Fraunces,serif;letter-spacing:.03em;text-decoration:none;white-space:nowrap}
 nav{display:flex;gap:30px;align-items:center}
@@ -44,9 +44,9 @@ nav a:hover,nav a.cur{border-bottom-color:var(--sage)}
 .dots button{pointer-events:auto;width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.65);cursor:pointer;transition:width .35s}
 .dots button.on{width:24px;border-radius:7px;background:#fff}
 .works{background:linear-gradient(180deg,var(--bg),#F6E9E6 50%,var(--mist))}
-.works{position:relative;overflow:hidden}
+.works{position:relative;overflow:hidden;overflow:clip}
 .works>.wrap{position:relative;z-index:1}
-.vid{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 2.4s ease;will-change:opacity;transform:translateZ(0)}.vid.on{opacity:.3}.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid{position:sticky;top:0;height:100vh;margin-bottom:-100vh;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 2.4s ease;will-change:opacity;transform:translateZ(0)}.vid.on{opacity:.3}.vid video{width:100%;height:100%;object-fit:cover;display:block}
 .veil{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 2.4s ease;transform:translateZ(0)}
 .veil.on{opacity:1}
 
@@ -167,7 +167,7 @@ N.forEach(function(n){var f=document.createElement('figure'),b=document.createEl
 i.src=U+'03/'+n+'-400x516.jpg';i.alt='Nk Hair & Head Spa Salon munka';i.loading='lazy';b.setAttribute('aria-label','Kép nagyítása');b.dataset.full=U+'03/'+n+'.jpg';b.appendChild(i);f.appendChild(b);g.appendChild(f)});
 /* fátyolszerű, aranyló füzér a galéria mögött */
 (function(){var sec=document.getElementById('munkaink');if(!sec)return;var cv=document.createElement('canvas');cv.className='veil';cv.setAttribute('aria-hidden','true');sec.insertBefore(cv,sec.firstChild);
-var cx=cv.getContext('2d'),W=0,H=0,K=.4,vis=false,raf=0,t0=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var cx=cv.getContext('2d'),W=0,H=0,K=.3,vis=false,raf=0,t0=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var sw=0,sh=0,sk=0;function size(){var w=sec.clientWidth,h=sec.clientHeight;if(w===sw&&h===sh&&K===sk)return;sw=w;sh=h;sk=K;W=Math.round(w*K);H=Math.round(h*K);cv.width=W;cv.height=H}
 var sd=11,BR=[],TH=.8,CT=Math.cos(.8),ST=Math.sin(.8),AM=0,rs=0,REV=9;function rn(){sd=(sd*9301+49297)%233280;return sd/233280}
 function mkBr(){BR=[];var w=W/K,h=H/K;TH=Math.min(.85,Math.max(.5,Math.atan2(h,w)));CT=Math.cos(TH);ST=Math.sin(TH);AM=w*CT+h*ST;var cmin=-w*ST,cmax=h*CT,nb=Math.max(4,Math.round((cmax-cmin)/230));
@@ -184,8 +184,8 @@ B.L.forEach(function(Lk,j){cx.globalAlpha=.15;cx.lineWidth=(24+B.A*.5)*K;path(B,
 Lk.S.forEach(function(S){cx.lineWidth=S.w*K*2;cx.globalAlpha=Math.min(1,S.a*1.05);path(B,j,S,n,t)})});cx.globalAlpha=1});
 rev=rev==null?9:rev;if(rev<1.4){var e=AM*K,f=cx.createLinearGradient(0,0,e*CT,e*ST),r0=Math.max(0,rev-.3),r1=Math.min(1,rev);cx.globalCompositeOperation='destination-in';f.addColorStop(Math.min(.999,r0),'rgba(0,0,0,1)');f.addColorStop(Math.min(1,Math.max(r0+.001,r1)),'rgba(0,0,0,0)');cx.fillStyle=f;cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over'}}
 function path(B,j,S,n,t){cx.beginPath();for(var q=0;q<=n;q++){var s=q/n,a=B.a0+s*B.len,P=pt(B,j,S,a,s,t);q?cx.lineTo(P[0],P[1]):cx.moveTo(P[0],P[1])}cx.stroke()}
-var lt=0,ac=0,an=0;
-function loop(ts){if(!vis){raf=0;return}raf=requestAnimationFrame(loop);if(ts-lt<33)return;lt=ts;if(!t0)t0=ts;if(!rs)rs=ts;var a=performance.now();draw((ts-t0)/1000,(ts-rs)/3800);ac+=performance.now()-a;if(++an>=20){if(ac/an>7&&K>.26){K=Math.max(.26,K*.8)}ac=0;an=0}}
+var lt=0,ac=0,an=0,scr=false,stm=0;window.addEventListener('scroll',function(){scr=true;clearTimeout(stm);stm=setTimeout(function(){scr=false},140)},{passive:true});
+function loop(ts){if(!vis){raf=0;return}raf=requestAnimationFrame(loop);if(ts-lt<42||scr)return;lt=ts;if(!t0)t0=ts;if(!rs)rs=ts;var a=performance.now();draw((ts-t0)/1000,(ts-rs)/3800);ac+=performance.now()-a;if(++an>=20){if(ac/an>7&&K>.26){K=Math.max(.26,K*.8)}ac=0;an=0}}
 window._rb=function(t,r){draw(t,r);cv.classList.add('on')};
 draw(0);
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis){rs=0;cv.classList.add('on');if(!rm&&!raf)raf=requestAnimationFrame(loop)}else{cv.classList.remove('on')}})},{threshold:0}).observe(sec)}else{cv.classList.add('on')}
