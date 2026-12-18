@@ -213,7 +213,7 @@ var P={'Vágás / Szárítás':['Női hajvágás|12.000 Ft','Női kreatív vág�
 'Szőkítések':['Balayage|40.000–50.000 Ft','Babylights / melírtechnikák|42.000–60.000 Ft','Lowlights szárítással|20.000–27.000 Ft','Lowlights vágással|22.000–30.000 Ft','Face framing – árnyalás – szárítás|20.000–24.000 Ft','Face framing – árnyalás – vágás|22.000–27.000 Ft'],
 'Fibre Clinix':['Fibre Clinix kezelés – szárítás|22.000 Ft','Fibre Clinix kezelés vágással (+ Butterfly vágás 4.500 Ft)|25.000 Ft','Fibre Clinix kezelés festés mellé|8.000 Ft','Hyaluron infrared hair remedy hajkezelés|25.990 Ft','Hyaluron infrared hair remedy hajkezelés hajvágással|30.000 Ft'],
 'Hajfonás':['Hajpánt fonás|3.000 Ft','Dupla hajpánt fonás|4.000 Ft','Fejtetőn 2 fonás|4.000 Ft','Fejtetőn 4 fonás|5.500 Ft','Holland vagy francia fonás két copfban|5.000 Ft','Egyedi, kreatív fonások inspirációs kép alapján|4.000 Ft-tól']};
-var h='',k;for(k in P){h+='<details'+(k==='Vágás / Szárítás'?' open':'')+'><summary>'+k+'</summary>'+P[k].map(function(r){r=r.split('|');return '<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')+'</details>'}
+var h='',k;for(k in P){h+='<details'+''+'><summary>'+k+'</summary>'+P[k].map(function(r){r=r.split('|');return '<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')+'</details>'}
 document.getElementById('pl').innerHTML=h;
 var pn=document.getElementById('panel'),ov=document.getElementById('ov');
 function sp(o){pn.classList.toggle('open',o);ov.classList.toggle('open',o);pn.setAttribute('aria-hidden',!o)}
