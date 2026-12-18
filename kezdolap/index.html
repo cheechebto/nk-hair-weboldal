@@ -70,7 +70,7 @@ section{padding:90px 0}
 .hs-card{cursor:pointer;transition:box-shadow .3s,transform .3s,opacity .8s ease}
 .hs-card:hover{box-shadow:0 16px 38px rgba(124,154,139,.2)}
 .hs-card:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
-.card .bd{flex:1;display:flex;flex-direction:column}.card .bd p{margin-bottom:22px}.hs-act .btn{border:2px solid transparent}.hs-act .btn.ghost{border-color:var(--ink)}.hs-act{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.card .bd{flex:1;display:flex;flex-direction:column}.card .bd p{margin-bottom:22px}.hs-act .btn,.hs-act .btn.ghost{background:transparent;color:var(--cta);border:2px solid var(--cta);transition:transform .2s,background .3s}.hs-act .btn:hover{background:color-mix(in srgb,var(--cta) 12%,transparent)}.hs-act{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .hs-more{display:inline-flex;align-items:center;gap:9px;font-weight:500;color:var(--mut);font-size:.95rem}
 .hs-more i{width:9px;height:9px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .45s}
 .hs-card[aria-expanded=true] .hs-more i{transform:rotate(225deg) translate(-2px,0)}
