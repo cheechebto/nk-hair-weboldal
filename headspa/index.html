@@ -31,7 +31,7 @@ nav a:hover,nav a.cur{border-bottom-color:var(--sage)}
 #mb{display:none}
 @media(max-width:980px){nav{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:flex-start;padding:18px 24px;background:var(--bg);border-bottom:1px solid var(--line)}nav.open{display:flex}#mb{display:inline-block}}
 @media(max-width:520px){header .wrap{padding:0 14px;gap:8px}.logo{font-size:.82rem;letter-spacing:0}.acts{gap:5px}.acts .btn{padding:7px 10px;font-size:.74rem;letter-spacing:0}}
-.intro{position:relative;overflow:hidden;padding:100px 0 110px;background:radial-gradient(60% 70% at 88% 18%,rgba(150,110,70,.22),transparent 62%),radial-gradient(55% 60% at 8% 95%,rgba(95,62,40,.42),transparent 66%)}
+.intro{position:relative;overflow:hidden;padding:100px 0 110px;background:radial-gradient(60% 70% at 88% 18%,rgba(150,110,70,.22),transparent 62%),radial-gradient(55% 60% at 8% 95%,rgba(95,62,40,.3),transparent 66%),linear-gradient(90deg,rgba(35,25,19,.62),rgba(35,25,19,.22) 62%,rgba(35,25,19,.05))}
 .intro::before{content:none;display:none;position:absolute;inset:0;background:repeating-radial-gradient(circle at 86% 46%,transparent 0 74px,rgba(157,184,171,.3) 75px 76px);-webkit-mask-image:radial-gradient(circle at 86% 46%,#000,transparent 62%);mask-image:radial-gradient(circle at 86% 46%,#000,transparent 62%);pointer-events:none}
 .intro .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}
 @media(max-width:860px){.intro .wrap{grid-template-columns:1fr;gap:60px}}
@@ -82,12 +82,12 @@ summary::after{content:"+";color:var(--sd)}details[open] summary::after{content:
 .gh{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center;margin-bottom:40px}@media(max-width:760px){.gh{grid-template-columns:1fr}}
 .ph2{aspect-ratio:4/3;border-radius:32px;overflow:hidden;background:linear-gradient(135deg,var(--mist),var(--rose));box-shadow:0 26px 50px -32px rgba(0,0,0,.5)}.ph2 img{width:100%;height:100%;object-fit:cover;display:block}
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
-.tc{background:rgba(59,43,34,.72);border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:10px;opacity:0;animation:in .8s cubic-bezier(.2,.7,.2,1) forwards;box-shadow:0 24px 44px -34px rgba(0,0,0,.45)}
+.tc{background:rgba(51,38,30,.84);border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:10px;opacity:0;animation:in .8s cubic-bezier(.2,.7,.2,1) forwards;box-shadow:0 24px 44px -34px rgba(0,0,0,.45)}
 @keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .tc h3{font:400 1.25rem/1.3 Fraunces,serif;margin:0}.tc .pr{font:500 1.2rem Figtree,sans-serif;color:var(--acc)}
 .tc p{font-size:.95rem;color:var(--mut);margin:0}.tc summary{font:500 .95rem Figtree,sans-serif;padding:6px 0;color:var(--sd)}
 .tc ul{margin:4px 0 0;padding-left:20px;font-size:.95rem;line-height:1.6;color:var(--mut)}.tc .btn{margin-top:auto;text-align:center}
-.opt{display:block;width:100%;text-align:left;padding:22px 24px;margin:0 0 14px;border-radius:26px;border:1px solid var(--line);background:rgba(59,43,34,.7);cursor:pointer;font:inherit;color:inherit;transition:transform .3s,box-shadow .3s,border-color .3s}
+.opt{display:block;width:100%;text-align:left;padding:22px 24px;margin:0 0 14px;border-radius:26px;border:1px solid var(--line);background:rgba(51,38,30,.82);cursor:pointer;font:inherit;color:inherit;transition:transform .3s,box-shadow .3s,border-color .3s}
 .opt b{display:block;font:300 1.55rem Fraunces,serif;margin-bottom:4px}.opt span{color:var(--mut);font-size:.95rem;line-height:1.5}
 .opt:hover{border-color:var(--sage);transform:translateY(-2px);box-shadow:0 22px 38px -28px rgba(0,0,0,.5)}
 .sv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s,background .3s}
@@ -110,9 +110,10 @@ summary::after{content:"+";color:var(--sd)}details[open] summary::after{content:
 .bgw{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh*.801));aspect-ratio:750/936;transform:translate(-50%,-34%)}
 .bgi{position:absolute;inset:0;animation:bgbr 18s ease-in-out infinite alternate;will-change:transform}
 .bgi img,.bgi canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none}
-.bgi .b0{opacity:.28;-webkit-mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,transparent 30%,#000 100%)}
-.bgi .b1{opacity:.28;-webkit-mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);transform-origin:10% 64%;animation:bghand 7s ease-in-out infinite alternate;will-change:transform}
-.bgi .bc{opacity:.85}
+.bgi .b0{opacity:1}
+.bgi .b1{opacity:1;-webkit-mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);transform-origin:10% 64%;animation:bghand 7s ease-in-out infinite alternate;will-change:transform}
+.bgi .bc{opacity:.9}
+.bgp::after{content:"";position:absolute;inset:0;background:rgba(35,25,19,.34);pointer-events:none}
 @keyframes bgbr{from{transform:scale(1)}to{transform:scale(1.03)}}
 @keyframes bghand{from{transform:translate3d(-.45%,.35%,0) rotate(-.4deg)}to{transform:translate3d(.65%,-.45%,0) rotate(.45deg)}}
 main,footer{position:relative;z-index:1}
@@ -127,7 +128,7 @@ main,footer{position:relative;z-index:1}
 </style>
 </head>
 <body>
-<div class="bgp" aria-hidden="true"><div class="bgw"><div class="bgi"><img class="b0" src="../kepek/hatter/headspa-viz.jpg" alt="" decoding="async"><img class="b1" src="../kepek/hatter/headspa-viz.jpg" alt="" decoding="async"><canvas class="bc" width="500" height="624"></canvas></div></div></div>
+<div class="bgp" aria-hidden="true"><div class="bgw"><div class="bgi"><img class="b0" src="../kepek/hatter/headspa-eredeti.jpg" alt="" decoding="async"><img class="b1" src="../kepek/hatter/headspa-eredeti.jpg" alt="" decoding="async"><canvas class="bc" width="500" height="624"></canvas></div></div></div>
 <header><div class="wrap"><a class="logo" href="../kezdolap/"><img src="../kepek/logo/nk-logo.png" alt="NK Hair &amp; Head Spa Salon" width="58" height="58"></a>
 <nav id="nav"><a href="../kezdolap/">Kezdőlap</a><a href="../fodraszat/">Fodrászat</a><a class="cur" href="../headspa/">Head Spa</a><a href="../szalon/">Szalon</a><a href="../ajandekutalvany/">Ajándékutalvány</a></nav>
 <div class="acts"><button class="btn o" id="pb" aria-haspopup="dialog">Árlista</button><a class="btn" id="bk" href="../idopontfoglalas/#headspa">Időpontfoglalás</a><button class="btn o" id="mb" aria-label="Menü" aria-expanded="false">Menü</button></div></div></header>
@@ -141,7 +142,7 @@ main,footer{position:relative;z-index:1}
 <div class="frame"><div class="stage" id="stage"></div><div class="dots" id="dots"></div></div>
 </div></section>
 
-<section style="padding-bottom:30px"><div class="wrap pres">
+<section style="padding-bottom:30px;background:linear-gradient(180deg,rgba(35,25,19,.3),rgba(35,25,19,.62) 40%,rgba(35,25,19,.62) 90%,rgba(35,25,19,.5))"><div class="wrap pres">
 <figure><img src="../kepek/02/head-spa-debrecen3.jpg" alt="Head Spa kezelés az NK Hair &amp; Head Spa Salonban" loading="lazy"></figure>
 <div><div class="eyebrow">A Head Spa élmény</div><h2>Páratlan hajfürdő, <em>lassan, figyelemmel.</em></h2>
 <p>A head spa Japánból érkezett hozzánk: egy hosszú, nyugodt hajfürdő, ahol a tisztító pakolást, a hidromasszázst és a fejbőr finom masszázsát szakértő kezek végzik. A kezelés közben a fejen lévő nyomáspontokat is megdolgozzuk, hogy az egész tested elengedhessen.</p>
@@ -149,7 +150,7 @@ main,footer{position:relative;z-index:1}
 <p>Tulajdonosunk, Kelemen Nikolett fodrász 10 éves szakmai tapasztalattal, több mint 10.000 hajjal és fejbőrrel találkozott. Foglalj időpontot egyszemélyes vagy páros kezelésünkre.</p></div>
 </div></section>
 
-<section id="kezelesek" style="background:linear-gradient(180deg,rgba(35,25,19,0),rgba(74,52,38,.4) 45%,rgba(51,38,30,.88))"><div class="wrap">
+<section id="kezelesek" style="background:linear-gradient(180deg,rgba(35,25,19,.5),rgba(35,25,19,.6) 45%,rgba(35,25,19,.72))"><div class="wrap">
 <div class="eyebrow">Head Spa kezeléseink</div><h2>Találd meg a <em>saját pillanatodat.</em></h2>
 <p>Válassz kategóriát, nézd át a kezeléseket, és foglalj közvetlenül a kiválasztott kezelésre.</p>
 <div class="tabs" id="tabs" role="tablist"></div><div id="tp" role="tabpanel"></div></div></section>
@@ -454,7 +455,7 @@ function q(s,t){var u=1-t;return[u*u*s[0]+2*u*t*s[2]+t*t*s[4],u*u*s[1]+2*u*t*s[3
 var t0=performance.now(),last=0,raf=0;
 function draw(now){raf=requestAnimationFrame(draw);if(now-last<33)return;last=now;var T=(now-t0)/1000;cx.clearRect(0,0,cv.width,cv.height);cx.lineCap='round';
 S.forEach(function(s,i){
-var pa=.1+.05*Math.sin(T*.9+i);cx.strokeStyle='rgba(255,252,248,'+pa+')';cx.lineWidth=1.1*K;cx.beginPath();var p=q(s,0);cx.moveTo(p[0]*K,p[1]*K);for(var k=1;k<=14;k++){p=q(s,k/14);cx.lineTo(p[0]*K,p[1]*K)}cx.stroke();
+var pa=.09;cx.strokeStyle='rgba(255,252,248,'+pa+')';cx.lineWidth=1.1*K;cx.beginPath();var p=q(s,0);cx.moveTo(p[0]*K,p[1]*K);for(var k=1;k<=14;k++){p=q(s,k/14);cx.lineTo(p[0]*K,p[1]*K)}cx.stroke();
 D[i].forEach(function(d){var t=(T*d.sp+d.ph)%1,t1=Math.max(0,t-.07),a=Math.sin(Math.PI*t),h=q(s,t),tl=q(s,t1),
 g=cx.createLinearGradient(tl[0]*K,tl[1]*K,h[0]*K,h[1]*K);g.addColorStop(0,'rgba(255,252,248,0)');g.addColorStop(1,'rgba(255,252,248,'+(.9*a)+')');
 cx.strokeStyle=g;cx.lineWidth=d.w*K*1.6;cx.beginPath();cx.moveTo(tl[0]*K,tl[1]*K);cx.lineTo(h[0]*K,h[1]*K);cx.stroke();
