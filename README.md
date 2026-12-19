@@ -13,6 +13,9 @@ Privát tároló az nkhairandheadspa.hu megújított oldalaihoz. Az éles oldal 
 
 Minden oldal egyetlen önálló `index.html` fájl. Az időpontfoglalás a Salonic rendszerre mutat.
 
+## Mentett kiadások
+- `v1-draft-2026-12-19`: az első draft teljes állapota az átalakítás előtt. Részletek: [VERZIOK.md](VERZIOK.md), böngészhető másolat: `archivum/v1-draft-2026-12-19/`.
+
 ## Élő előnézetek
 - [Menüoldal (minden oldal egy helyen)](https://cheechebto.github.io/nk-hair-weboldal/)
 - [Kezdőlap](https://cheechebto.github.io/nk-hair-weboldal/kezdolap/)

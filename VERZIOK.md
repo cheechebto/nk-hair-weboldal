@@ -1,5 +1,12 @@
 # Verziótörténet
 
+## Mentett kiadások (teljes állapot)
+| Címke | Dátum | Mi ez | Hol van |
+|---|---|---|---|
+| `v1-draft-2026-12-19` | 2026. 12. 19. | Az első draft teljes állapota az átalakítás előtt (6 oldal, képek, háttérvideó, eredeti logó) | Git-címke és GitHub Release; böngészhető másolat: `archivum/v1-draft-2026-12-19/` |
+
+A kiadást a GitHubon a **Releases** oldalon is megtalálod. Az archív másolat élőben: https://cheechebto.github.io/nk-hair-weboldal/archivum/v1-draft-2026-12-19/
+
 Az aktuális, élő változatok a `kezdolap/`, `fodraszat/`, `headspa/` mappákban vannak. A régebbi mentések az `archivum/` mappában.
 
 ## Head Spa oldal
