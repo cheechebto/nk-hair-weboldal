@@ -23,4 +23,4 @@ Minden fejlécben az eredeti NK-logó van (`kepek/logo/`).
 - Egyes oldalak `noindex` jelölést kapnak (élesítés előtt át kell állítani).
 
 ## Visszaállítás
-Git-címke: `v1-draft-2026-12-19`. Egy fájl visszahozása: `git checkout v1-draft-2026-12-19 -- kezdolap/index.html`. Teljes állapot megtekintése: `git checkout v1-draft-2026-12-19`.
+Git-ág: `mentes/v1-draft-2026-12-19` (rögzített, nem fejlesztjük tovább). Egy fájl visszahozása: `git checkout mentes/v1-draft-2026-12-19 -- kezdolap/index.html`. Teljes állapot megtekintése: `git checkout mentes/v1-draft-2026-12-19`. GitHubon: Code → ág-választó → `mentes/v1-draft-2026-12-19`.
