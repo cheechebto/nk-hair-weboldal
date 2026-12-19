@@ -6,18 +6,20 @@
 <title>Head Spa Debrecen – NK Hair & Head Spa Salon</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#231913;--bg2:#2C201A;--ink:#EFE3D1;--mut:#B9A68F;--sage:#8B7357;--sd:#D4B896;--mist:#33261E;--rose:#3B2B22;--line:#4A392C;--acc:#D9C2A3}
+:root{--bg:#231913;--bg2:#2B2019;--ink:#EFE3D1;--mut:#C5B29A;--sage:#8B7357;--sd:#D4B896;--mist:#33261E;--rose:#3B2B22;--line:#4A392C;--acc:#D9C2A3}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.75 Figtree,system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:linear-gradient(180deg,#231913,#2B2019 45%,#241A14 75%,#2B2019);color:var(--ink);font:400 18px/1.75 Figtree,system-ui,sans-serif;overflow-x:hidden}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.15;margin:0 0 .5em}
 h1{font-size:clamp(2.5rem,5.6vw,4.2rem)}h2{font-size:clamp(1.9rem,4vw,2.8rem)}
 p{margin:0 0 1em;max-width:58ch}a{color:inherit}
 :focus-visible{outline:2px solid var(--sd);outline-offset:3px;border-radius:8px}
 section{padding:96px 0}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.eyebrow{font:500 .78rem Figtree,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--sd);margin-bottom:1.2rem}
+.eyebrow{font:500 .72rem Figtree,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:1.2rem}
+h1 em,h2 em{font-style:italic;font-weight:300;color:var(--acc)}
+@media(max-width:700px){body{font-size:16px}}
 .btn{display:inline-block;cursor:pointer;font:500 .95rem Figtree,sans-serif;letter-spacing:.04em;padding:12px 28px;border-radius:999px;background:var(--sd);color:#231913;border:1px solid var(--sd);text-decoration:none;box-shadow:0 12px 26px -16px rgba(0,0,0,.55);transition:background .3s,transform .3s}
-.btn:hover{transform:translateY(-1px);background:#E6CFAE}
+.btn:hover{transform:translateY(-1px);background:#E3CBAA}
 .btn.o{background:transparent;color:var(--ink);border:1px solid var(--sage);box-shadow:none}.btn.o:hover{background:rgba(212,184,150,.14)}
 header{position:sticky;top:0;z-index:50;background:rgba(35,25,19,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
@@ -108,14 +110,21 @@ summary::after{content:"+";color:var(--sd)}details[open] summary::after{content:
 .bgw{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh*.801));aspect-ratio:750/936;transform:translate(-50%,-34%)}
 .bgi{position:absolute;inset:0;animation:bgbr 18s ease-in-out infinite alternate;will-change:transform}
 .bgi img,.bgi canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none}
-.bgi .b0{opacity:.32;-webkit-mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,transparent 30%,#000 100%)}
-.bgi .b1{opacity:.32;-webkit-mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);transform-origin:10% 64%;animation:bghand 7s ease-in-out infinite alternate;will-change:transform}
+.bgi .b0{opacity:.28;-webkit-mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,transparent 30%,#000 100%)}
+.bgi .b1{opacity:.28;-webkit-mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);transform-origin:10% 64%;animation:bghand 7s ease-in-out infinite alternate;will-change:transform}
 .bgi .bc{opacity:.85}
 @keyframes bgbr{from{transform:scale(1)}to{transform:scale(1.03)}}
 @keyframes bghand{from{transform:translate3d(-.45%,.35%,0) rotate(-.4deg)}to{transform:translate3d(.65%,-.45%,0) rotate(.45deg)}}
 main,footer{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.bgi,.bgi .b1{animation:none}}
-.logo img{filter:invert(1) sepia(.3) brightness(.95)}</style>
+.logo img{filter:invert(1) sepia(.3) brightness(.95)}
+.hcta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.pres{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+.pres figure{margin:0;border-radius:38px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 36px 60px -30px rgba(0,0,0,.6),0 0 0 6px rgba(212,184,150,.18);background:var(--mist)}
+.pres figure img{width:100%;height:100%;object-fit:cover;display:block}
+.pres h2{margin-bottom:.7em}
+@media(max-width:860px){.pres{grid-template-columns:1fr;gap:40px}.pres figure{aspect-ratio:4/3}}
+</style>
 </head>
 <body>
 <div class="bgp" aria-hidden="true"><div class="bgw"><div class="bgi"><img class="b0" src="../kepek/hatter/headspa-viz.jpg" alt="" decoding="async"><img class="b1" src="../kepek/hatter/headspa-viz.jpg" alt="" decoding="async"><canvas class="bc" width="500" height="624"></canvas></div></div></div>
@@ -125,25 +134,24 @@ main,footer{position:relative;z-index:1}
 
 <main>
 <section class="intro"><div class="wrap">
-<div><div class="eyebrow">NK Hair &amp; Head Spa</div><h1>Head Spa Debrecen</h1><p class="tag">Add át magad az érzésnek és élvezd!</p>
-<p>Egyesítjük a fodrászat és a spa fogalmát: aromaterápiás környezetben relaxálhatsz, miközben szakértő kezek tisztító, helyreállító pakolásokat visznek fel a hajadra.</p>
+<div><div class="eyebrow">NK Hair &amp; Head Spa Salon · Debrecen</div><h1>Head Spa <em>Debrecenben.</em></h1><p class="tag">„Add át magad az érzésnek és élvezd!”</p>
+<p>Egy hely, ahol lelassulhatsz, elengedheted a mindennapok feszültségét, és átadhatod magad a gondoskodásnak. Nálunk minden mozdulatnak, minden csepp víznek és minden pillanatnak jelentősége van.</p>
+<div class="hcta"><a class="btn o" href="#kezelesek">Fedezd fel kezeléseinket</a><a class="btn" href="../idopontfoglalas/#headspa">Időpontot foglalok</a></div>
 </div>
 <div class="frame"><div class="stage" id="stage"></div><div class="dots" id="dots"></div></div>
 </div></section>
 
-<section style="padding-bottom:30px"><div class="wrap two">
-<div><h2>Páratlan hajfürdő élmény</h2>
-<p>Tapasztald meg a tökéletes ellazulást és felfrissülést az NK Head Spa-ban! Egyedülálló fej spa kezelésünk hihetetlenül népszerű Japánban, és most Magyarországon, azon belül Debrecenben is megtapasztalhatod.</p>
-<p>Kezelésünk nemcsak a hajnövekedést segíti, hanem szakképzett terapeutáink a fejen lévő nyomáspontokat is alkalmazzák, hogy az egész testet pihentető élményben részesítsék. Neves olaszországi agrokozmetikai márka legkiválóbb termékeit használjuk, az Oway-t.</p>
-<p>Tulajdonosunk, Kelemen Nikolett fodrász 10 éves szakmai tapasztalattal, több mint 10.000 hajjal és fejbőrrel találkozott. Foglalj időpontot még ma, egyszemélyes vagy páros kezeléseinkre!</p></div>
-<div><h2>Mi az a head spa?</h2>
-<p>Képzelj el egy helyet, ahol aromaterápiás környezetben relaxálhatsz, miközben tanácsadó szakértő kezei tisztító, helyreállító pakolásokat visznek fel a hajadra, majd öblítés közben hidromasszázzsal kényeztetik a fejbőröd. A végén herbateával a kezedben élvezheted a hajszárítást. A head spa kezelés regenerálja a hajat, a fejbőrt, de mindenek fölött a pszichédet!</p>
-<p>Szalonunk nyugodt hangulatáról, vegán kezeléseiről és környezetbarát megközelítéséről ismert: természetes anyagok és termékek, aromaterápia, nyugtató zene és atmoszférikus világítás várnak.</p></div>
+<section style="padding-bottom:30px"><div class="wrap pres">
+<figure><img src="../kepek/02/head-spa-debrecen3.jpg" alt="Head Spa kezelés az NK Hair &amp; Head Spa Salonban" loading="lazy"></figure>
+<div><div class="eyebrow">A Head Spa élmény</div><h2>Páratlan hajfürdő, <em>lassan, figyelemmel.</em></h2>
+<p>A head spa Japánból érkezett hozzánk: egy hosszú, nyugodt hajfürdő, ahol a tisztító pakolást, a hidromasszázst és a fejbőr finom masszázsát szakértő kezek végzik. A kezelés közben a fejen lévő nyomáspontokat is megdolgozzuk, hogy az egész tested elengedhessen.</p>
+<p>Aromaterápiás illatok, nyugtató zene és lágy fények veszik körül az élményt, a végén pedig egy csésze gyógytea és a hajszárítás zár. Vegán, környezettudatos Oway termékekkel dolgozunk, mert a haj és a fejbőr ápolása is a gondoskodás része.</p>
+<p>Tulajdonosunk, Kelemen Nikolett fodrász 10 éves szakmai tapasztalattal, több mint 10.000 hajjal és fejbőrrel találkozott. Foglalj időpontot egyszemélyes vagy páros kezelésünkre.</p></div>
 </div></section>
 
 <section id="kezelesek" style="background:linear-gradient(180deg,rgba(35,25,19,0),rgba(74,52,38,.4) 45%,rgba(51,38,30,.88))"><div class="wrap">
-<h2>Head Spa kezeléseink</h2>
-<p>A head spa kezelés regenerálja a hajat, a fejbőrt, de mindenek fölött a pszichédet! Válassz kategóriát, és foglalj közvetlenül a kiválasztott kezelésre.</p>
+<div class="eyebrow">Head Spa kezeléseink</div><h2>Találd meg a <em>saját pillanatodat.</em></h2>
+<p>Válassz kategóriát, nézd át a kezeléseket, és foglalj közvetlenül a kiválasztott kezelésre.</p>
 <div class="tabs" id="tabs" role="tablist"></div><div id="tp" role="tabpanel"></div></div></section>
 
 <section class="mission"><div class="wrap">
@@ -408,7 +416,7 @@ window._fl=function(t){frz=t;dm=size();draw(t)};
 if(rm){draw(2500)}else flRaf=requestAnimationFrame(loop)})}
 var tb=document.getElementById('tabs'),tp=document.getElementById('tp');
 function card(it,sp,i){var b=it[2].map(function(x){return '<li>'+(typeof x==='number'?B[x]:x)+'</li>'}).join('');
-return '<article class="tc" style="animation-delay:'+(i*70)+'ms"><h3>'+it[0]+'</h3><div class="pr">'+it[1]+'</div>'+(it[3]?'<p>'+it[3]+'</p>':'')+'<details><summary>Mit tartalmaz?</summary><ul>'+b+'</ul></details><a class="btn" href="'+(sp?BK+sp:'https://headspadebrecen.salonic.hu/')+'">Foglalás</a></article>'}
+return '<article class="tc" style="animation-delay:'+(i*70)+'ms"><h3>'+it[0]+'</h3><div class="pr">'+it[1]+'</div>'+(it[3]?'<p>'+it[3]+'</p>':'')+'<details><summary>Mit tartalmaz?</summary><ul>'+b+'</ul></details><a class="btn" href="'+(sp?BK+sp:'https://headspadebrecen.salonic.hu/')+'">Időpontot foglalok</a></article>'}
 function show(i){var g=G[i];Array.prototype.forEach.call(tb.children,function(b,j){b.setAttribute('aria-selected',j===i)});
 tp.innerHTML='<div class="gh">'+(g.bottle?'<div class="ph2 bt"><canvas id="bottle" role="img" aria-label="Oway Moisturizing Hair Bath, 360 fokban forgatható"></canvas><span class="bcap">Oway · Moisturizing Hair Bath<br>hidratáló hajfürdő · húzd el, és forgasd körbe</span></div>':(g.flow?'<div class="ph2 fl"><img src="'+IM+g.im+'" alt="'+g.t+'" loading="lazy"><canvas id="flow" aria-hidden="true"></canvas></div>':'<div class="ph2"><img src="'+IM+g.im+'" alt="'+g.t+'" loading="lazy"></div>'))+'<div><h3 style="font-size:1.8rem;font-family:Fraunces,serif;font-weight:400;margin:0 0 .4em">'+g.t+'</h3><p>'+g.intro+'</p>'+(g.who?'<p><strong>Kinek ajánljuk?</strong> '+g.who+'</p>':'')+'</div></div><div class="tg">'+g.it.map(function(it,k){return card(it,g.sp,k)}).join('')+'</div>';if(g.bottle)btInit();else cancelAnimationFrame(btRaf);if(g.flow)flInit();else cancelAnimationFrame(flRaf)}
 G.forEach(function(g,i){var b=document.createElement('button');b.setAttribute('role','tab');b.textContent=g.t;b.onclick=function(){show(i)};tb.appendChild(b)});show(0);
