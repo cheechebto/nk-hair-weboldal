@@ -113,6 +113,7 @@ summary::after{content:"+";color:var(--sd)}details[open] summary::after{content:
 .bgi .b0{opacity:1}
 .bgi .b1{opacity:1;-webkit-mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);transform-origin:10% 64%;animation:bghand 7s ease-in-out infinite alternate;will-change:transform}
 .bgi .bc{opacity:.9}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:block;animation:bgbr 20s ease-in-out infinite alternate;will-change:transform;pointer-events:none}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:none;pointer-events:none}
 .bgp.vp .bgv{display:block}.bgp.vp .bgw{display:none}
 .bgp::after{content:"";position:absolute;inset:0;background:rgba(35,25,19,.34);pointer-events:none}
@@ -130,7 +131,7 @@ main,footer{position:relative;z-index:1}
 </style>
 </head>
 <body>
-<div class="bgp" aria-hidden="true"><video class="bgv" src="hatter-loop.mp4" poster="../kepek/hatter/headspa-eredeti.jpg" muted loop playsinline preload="auto" tabindex="-1"></video><div class="bgw"><div class="bgi"><img class="b0" src="../kepek/hatter/headspa-eredeti.jpg" alt="" decoding="async"><img class="b1" src="../kepek/hatter/headspa-eredeti.jpg" alt="" decoding="async"><canvas class="bc" width="500" height="624"></canvas></div></div></div>
+<div class="bgp" aria-hidden="true"><img class="bgimg" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async" fetchpriority="high"></div>
 <header><div class="wrap"><a class="logo" href="../kezdolap/"><img src="../kepek/logo/nk-logo.png" alt="NK Hair &amp; Head Spa Salon" width="58" height="58"></a>
 <nav id="nav"><a href="../kezdolap/">Kezdőlap</a><a href="../fodraszat/">Fodrászat</a><a class="cur" href="../headspa/">Head Spa</a><a href="../szalon/">Szalon</a><a href="../ajandekutalvany/">Ajándékutalvány</a></nav>
 <div class="acts"><button class="btn o" id="pb" aria-haspopup="dialog">Árlista</button><a class="btn" id="bk" href="../idopontfoglalas/#headspa">Időpontfoglalás</a><button class="btn o" id="mb" aria-label="Menü" aria-expanded="false">Menü</button></div></div></header>
@@ -445,37 +446,6 @@ var mb=document.getElementById('mb'),nv=document.getElementById('nav');mb.onclic
 })();
 </script>
 
-<script>
-/* a zuhogó víz és a kéz finom mozgása a háttérfotón */
-(function(){var cv=document.querySelector('.bgp .bc');if(!cv||!cv.getContext)return;
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var cx=cv.getContext('2d'),K=cv.width/750,
-S=[[150,45,215,130,305,320],[200,50,265,120,335,300],[255,55,320,130,380,330],[310,85,365,160,420,335],[360,115,395,200,440,350],[95,60,170,150,260,290],[125,50,190,140,290,310],
-[475,345,478,380,470,428],[518,362,508,400,495,446],[440,330,443,355,444,384],[352,782,356,820,362,882],[372,858,376,874,380,894]];
-var D=S.map(function(s,i){var n=i<7?4:2,a=[];for(var j=0;j<n;j++)a.push({ph:Math.random(),sp:(i<7?.22:.5)+Math.random()*.16,w:1.3+Math.random()*1.1});return a});
-function q(s,t){var u=1-t;return[u*u*s[0]+2*u*t*s[2]+t*t*s[4],u*u*s[1]+2*u*t*s[3]+t*t*s[5]]}
-var t0=performance.now(),last=0,raf=0;
-function draw(now){if(window._bgOff){raf=0;return}raf=requestAnimationFrame(draw);if(now-last<33)return;last=now;var T=(now-t0)/1000;cx.clearRect(0,0,cv.width,cv.height);cx.lineCap='round';
-S.forEach(function(s,i){
-var pa=.09;cx.strokeStyle='rgba(255,252,248,'+pa+')';cx.lineWidth=1.1*K;cx.beginPath();var p=q(s,0);cx.moveTo(p[0]*K,p[1]*K);for(var k=1;k<=14;k++){p=q(s,k/14);cx.lineTo(p[0]*K,p[1]*K)}cx.stroke();
-D[i].forEach(function(d){var t=(T*d.sp+d.ph)%1,t1=Math.max(0,t-.07),a=Math.sin(Math.PI*t),h=q(s,t),tl=q(s,t1),
-g=cx.createLinearGradient(tl[0]*K,tl[1]*K,h[0]*K,h[1]*K);g.addColorStop(0,'rgba(255,252,248,0)');g.addColorStop(1,'rgba(255,252,248,'+(.9*a)+')');
-cx.strokeStyle=g;cx.lineWidth=d.w*K*1.6;cx.beginPath();cx.moveTo(tl[0]*K,tl[1]*K);cx.lineTo(h[0]*K,h[1]*K);cx.stroke();
-cx.fillStyle='rgba(255,255,255,'+(.8*a)+')';cx.beginPath();cx.arc(h[0]*K,h[1]*K,d.w*K*.9,0,6.283);cx.fill()})})}
-function go(){if(!raf)raf=requestAnimationFrame(draw)}function stop(){cancelAnimationFrame(raf);raf=0}
-document.addEventListener('visibilitychange',function(){document.hidden?stop():go()});window._bgt=function(T){t0=performance.now()-T*1000};go();
-})();
-</script>
 
-<script>
-/* valódi háttérvideó: ha elindul, a fotó-réteg és a rajzolt víz leáll */
-(function(){var bp=document.querySelector('.bgp'),v=bp&&bp.querySelector('.bgv');if(!v)return;
-var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,cn=navigator.connection||{};
-if(rm||cn.saveData){v.remove();return}
-v.addEventListener('playing',function(){bp.classList.add('vp');window._bgOff=1},{once:true});
-var p=v.play();if(p&&p.catch)p.catch(function(){});
-document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else{var q=v.play();if(q&&q.catch)q.catch(function(){})}});
-})();
-</script>
 </body>
 </html>
