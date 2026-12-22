@@ -114,9 +114,9 @@ summary::after{content:"+";color:var(--sd)}details[open] summary::after{content:
 .bgi .b1{opacity:1;-webkit-mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);transform-origin:10% 64%;animation:bghand 7s ease-in-out infinite alternate;will-change:transform}
 .bgi .bc{opacity:.9}
 .bgfill{display:none;position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(30px) brightness(.62) saturate(1.1);pointer-events:none}
-.bgwide,.bgvw{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}
-@media(min-aspect-ratio:1/1){.bgwide,.bgvw{display:block}.bgfill,.bgc{display:none!important}}
-.bgvw{opacity:0;transition:opacity .5s ease}.bgp.on .bgvw{opacity:1}
+.bgwide,.bgvw,.bgfx{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}
+@media(min-aspect-ratio:1/1){.bgwide,.bgvw,.bgfx{display:block}.bgfill,.bgc{display:none!important}}
+.bgvw,.bgfx{opacity:0;transition:opacity .8s ease}.bgp.on .bgvw,.bgp.on .bgfx{opacity:1}
 .bgc{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,max(56.25vh,min(70vh,62vw)));transform:translateX(-50%)}
 @media(min-aspect-ratio:10/16){.bgfill{display:block}.bgc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
 .bgimg,.bgvs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;pointer-events:none}
@@ -138,7 +138,7 @@ main,footer{position:relative;z-index:1}
 </style>
 </head>
 <body>
-<div class="bgp" aria-hidden="true"><img class="bgfill" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async"><img class="bgwide" src="../kepek/hatter/headspa-fekvo-16x9.jpg" alt="" decoding="async" fetchpriority="high"><canvas class="bgvw" width="854" height="480"></canvas><div class="bgc"><img class="bgimg" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async" fetchpriority="high"><video class="bgvs" data-src="hatter-scrub.mp4" muted playsinline preload="none" tabindex="-1"></video></div></div>
+<div class="bgp" aria-hidden="true"><img class="bgfill" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async"><img class="bgwide" src="../kepek/hatter/headspa-fekvo-16x9.jpg" alt="" decoding="async" fetchpriority="high"><canvas class="bgvw" width="854" height="480"></canvas><canvas class="bgfx" width="854" height="480"></canvas><div class="bgc"><img class="bgimg" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async" fetchpriority="high"><video class="bgvs" data-src="hatter-scrub.mp4" muted playsinline preload="none" tabindex="-1"></video></div></div>
 <header><div class="wrap"><a class="logo" href="../kezdolap/"><img src="../kepek/logo/nk-logo.png" alt="NK Hair &amp; Head Spa Salon" width="58" height="58"></a>
 <nav id="nav"><a href="../kezdolap/">Kezdőlap</a><a href="../fodraszat/">Fodrászat</a><a class="cur" href="../headspa/">Head Spa</a><a href="../szalon/">Szalon</a><a href="../ajandekutalvany/">Ajándékutalvány</a></nav>
 <div class="acts"><button class="btn o" id="pb" aria-haspopup="dialog">Árlista</button><a class="btn" id="bk" href="../idopontfoglalas/#headspa">Időpontfoglalás</a><button class="btn o" id="mb" aria-label="Menü" aria-expanded="false">Menü</button></div></div></header>
@@ -472,6 +472,30 @@ function kick(){if(!ready)return;if(!run){run=true;lt=0;requestAnimationFrame(st
 function done(){ok++;if(ok===N){ready=true;cur=tgt();draw(cur);bg.classList.add('on');kick()}}
 for(var i=0;i<N;i++)(function(i){var im=new Image();im.decoding='async';im.onload=function(){if(window.createImageBitmap){createImageBitmap(im).then(function(b){fr[i]=b;done()},function(){fr[i]=im;done()})}else{fr[i]=im;done()}};im.onerror=function(){fr[i]=fr[i-1]||null;done()};im.src='web-frames/f'+('00'+(i+1)).slice(-3)+'.jpg'})(i);
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
+})();
+</script>
+<script>
+/* webes nézet: a hajra lágyan lefolyó víz (finom, mindig mozgó vízsugarak és fényes sávok a mozdulatlan fej fölött) */
+(function(){
+if(!(window.matchMedia&&matchMedia('(min-aspect-ratio:1/1)').matches))return;
+var cv=document.querySelector('.bgfx');if(!cv)return;
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,cn=navigator.connection||{};if(rm||cn.saveData){cv.remove();return}
+var x=cv.getContext('2d'),W=cv.width,H=cv.height,seed=7;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
+var hair=[[388,124],[430,119],[500,118],[522,140],[535,200],[545,260],[552,330],[552,480],[400,480],[402,400],[398,340],[392,300],[372,230],[366,190],[376,150]];
+var st=[],jt=[],i;
+for(i=0;i<46;i++)st.push({x:372+rnd()*176,y:rnd()*(H+120)-60,v:55+rnd()*95,l:34+rnd()*70,w:.8+rnd()*1.6,a:.14+rnd()*.2,ph:rnd()*6.28,sw:.6+rnd()*1.6});
+for(i=0;i<22;i++)jt.push({x:392+rnd()*140,y:40+rnd()*90,v:170+rnd()*110,l:20+rnd()*26,a:.3+rnd()*.35,d:(rnd()-.5)*.16});
+function streak(o,t){var xx=o.x+Math.sin(t*o.sw+o.ph)*1.6,g=x.createLinearGradient(0,o.y,0,o.y+o.l);g.addColorStop(0,'rgba(225,215,255,0)');g.addColorStop(.5,'rgba(235,228,255,'+o.a+')');g.addColorStop(1,'rgba(225,215,255,0)');x.fillStyle=g;x.fillRect(xx,o.y,o.w,o.l)}
+var last=0,vis=true;document.addEventListener('visibilitychange',function(){vis=!document.hidden;if(vis){last=0;requestAnimationFrame(f)}});
+function f(ts){if(!vis)return;var dt=last?Math.min(.05,(ts-last)/1000):.016;last=ts;var t=ts/1000;x.clearRect(0,0,W,H);
+x.save();x.beginPath();x.moveTo(hair[0][0],hair[0][1]);for(var k=1;k<hair.length;k++)x.lineTo(hair[k][0],hair[k][1]);x.closePath();x.clip();
+for(var k=0;k<st.length;k++){var o=st[k];o.y+=o.v*dt;if(o.y>H+10){o.y=118-o.l*rnd();o.x=372+rnd()*176}streak(o,t)}
+var by=((t*46)%(H+240))-120,bg=x.createLinearGradient(0,by,0,by+120);bg.addColorStop(0,'rgba(200,190,255,0)');bg.addColorStop(.5,'rgba(215,205,255,.09)');bg.addColorStop(1,'rgba(200,190,255,0)');x.fillStyle=bg;x.fillRect(360,by,200,120);
+x.restore();
+for(var k=0;k<jt.length;k++){var j=jt[k];j.y+=j.v*dt;j.x+=j.v*dt*j.d;if(j.y>126){j.y=36+rnd()*40;j.x=392+rnd()*140;j.d=(rnd()-.5)*.16}
+var al=Math.min(1,(j.y-30)/22)*Math.min(1,(130-j.y)/26)*j.a,g=x.createLinearGradient(j.x,j.y,j.x+j.d*j.l,j.y+j.l);g.addColorStop(0,'rgba(255,250,235,0)');g.addColorStop(.6,'rgba(255,250,240,'+al+')');g.addColorStop(1,'rgba(255,250,235,0)');x.strokeStyle=g;x.lineWidth=1;x.beginPath();x.moveTo(j.x,j.y);x.lineTo(j.x+j.d*j.l,j.y+j.l);x.stroke()}
+requestAnimationFrame(f)}
+requestAnimationFrame(f);
 })();
 </script>
 <script>
