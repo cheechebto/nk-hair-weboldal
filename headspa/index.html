@@ -138,7 +138,7 @@ main,footer{position:relative;z-index:1}
 </style>
 </head>
 <body>
-<div class="bgp" aria-hidden="true"><img class="bgfill" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async"><img class="bgwide" src="../kepek/hatter/headspa-fekvo-16x9.jpg" alt="" decoding="async" fetchpriority="high"><video class="bgvw" data-src="hatter-web-scrub.mp4" muted playsinline preload="none" tabindex="-1"></video><div class="bgc"><img class="bgimg" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async" fetchpriority="high"><video class="bgvs" data-src="hatter-scrub.mp4" muted playsinline preload="none" tabindex="-1"></video></div></div>
+<div class="bgp" aria-hidden="true"><img class="bgfill" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async"><img class="bgwide" src="../kepek/hatter/headspa-fekvo-16x9.jpg" alt="" decoding="async" fetchpriority="high"><canvas class="bgvw" width="854" height="480"></canvas><div class="bgc"><img class="bgimg" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async" fetchpriority="high"><video class="bgvs" data-src="hatter-scrub.mp4" muted playsinline preload="none" tabindex="-1"></video></div></div>
 <header><div class="wrap"><a class="logo" href="../kezdolap/"><img src="../kepek/logo/nk-logo.png" alt="NK Hair &amp; Head Spa Salon" width="58" height="58"></a>
 <nav id="nav"><a href="../kezdolap/">Kezdőlap</a><a href="../fodraszat/">Fodrászat</a><a class="cur" href="../headspa/">Head Spa</a><a href="../szalon/">Szalon</a><a href="../ajandekutalvany/">Ajándékutalvány</a></nav>
 <div class="acts"><button class="btn o" id="pb" aria-haspopup="dialog">Árlista</button><a class="btn" id="bk" href="../idopontfoglalas/#headspa">Időpontfoglalás</a><button class="btn o" id="mb" aria-label="Menü" aria-expanded="false">Menü</button></div></div></header>
@@ -456,8 +456,26 @@ var mb=document.getElementById('mb'),nv=document.getElementById('nav');mb.onclic
 
 
 <script>
+/* webes (fekvő) nézet: a zuhanyív képkockái vászonra rajzolva, a görgetés tekergeti őket (sima, videó-keresés nélkül) */
+(function(){
+if(!(window.matchMedia&&matchMedia('(min-aspect-ratio:1/1)').matches))return;
+var cv=document.querySelector('.bgvw'),bg=document.querySelector('.bgp');if(!cv||!bg)return;
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,cn=navigator.connection||{};
+if(rm||cn.saveData){cv.remove();return}
+var N=54,fr=[],ok=0,ctx=cv.getContext('2d'),cur=0,run=false,ready=false,last=-1;
+function tgt(){var d=document.documentElement,mx=d.scrollHeight-innerHeight,p=mx>0?Math.min(1,Math.max(0,pageYOffset/mx)):0;return Math.min(1,p/.92)*(N-1)}
+function draw(pos){var a=Math.floor(pos),b=Math.min(N-1,a+1),t=pos-a,A=fr[a],B=fr[b];if(!A)return;var key=a+':'+Math.round(t*50);if(key===last)return;last=key;
+ctx.globalAlpha=1;ctx.drawImage(A,0,0,cv.width,cv.height);if(B&&t>.02){ctx.globalAlpha=t;ctx.drawImage(B,0,0,cv.width,cv.height);ctx.globalAlpha=1}}
+function step(){var t=tgt(),d=t-cur;if(Math.abs(d)<.01){cur=t;draw(cur);run=false;return}cur+=d*.16;draw(cur);requestAnimationFrame(step)}
+function kick(){if(!ready)return;if(!run){run=true;requestAnimationFrame(step)}}
+function done(){ok++;if(ok===N){ready=true;cur=tgt();draw(cur);bg.classList.add('on');kick()}}
+for(var i=0;i<N;i++)(function(i){var im=new Image();im.decoding='async';im.onload=function(){if(window.createImageBitmap){createImageBitmap(im).then(function(b){fr[i]=b;done()},function(){fr[i]=im;done()})}else{fr[i]=im;done()}};im.onerror=function(){fr[i]=fr[i-1]||null;done()};im.src='web-frames/f'+(i<9?'0':'')+(i+1)+'.jpg'})(i);
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
+})();
+</script>
+<script>
 /* a zuhanyív a görgetéssel együtt mozog: a videó képkockáit a görgetés tekergeti előre-hátra */
-(function(){var wide=window.matchMedia&&matchMedia('(min-aspect-ratio:1/1)').matches;var c=wide?document.querySelector('.bgp'):document.querySelector('.bgc'),v=document.querySelector(wide?'.bgvw':'.bgvs'),o=document.querySelector(wide?'.bgvs':'.bgvw');if(o)o.remove();if(!v||!c)return;
+(function(){var wide=window.matchMedia&&matchMedia('(min-aspect-ratio:1/1)').matches;if(wide){var ov=document.querySelector('.bgvs');if(ov)ov.remove();return}var c=document.querySelector('.bgc'),v=document.querySelector('.bgvs'),o=document.querySelector('.bgvw');if(o)o.remove();if(!v||!c)return;
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,cn=navigator.connection||{};
 if(rm||cn.saveData){v.remove();return}
 v.src=v.getAttribute('data-src');v.preload='auto';
