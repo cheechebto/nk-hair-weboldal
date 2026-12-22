@@ -113,11 +113,13 @@ summary::after{content:"+";color:var(--sd)}details[open] summary::after{content:
 .bgi .b0{opacity:1}
 .bgi .b1{opacity:1;-webkit-mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);transform-origin:10% 64%;animation:bghand 7s ease-in-out infinite alternate;will-change:transform}
 .bgi .bc{opacity:.9}
-.bgs{position:absolute;left:50%;top:0;width:max(100vw,calc(100vh*.7606));aspect-ratio:640/1136;transform:translate3d(-50%,0,0);will-change:transform}
-.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:bgbr 20s ease-in-out infinite alternate;pointer-events:none}
+.bgc{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,56.25vh);transform:translateX(-50%)}
+.bgimg,.bgvs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.bgvs{opacity:0;transition:opacity .5s ease}.bgc.on .bgvs{opacity:1}
+@media(min-aspect-ratio:10/16){.bgc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:none;pointer-events:none}
 .bgp.vp .bgv{display:block}.bgp.vp .bgw{display:none}
-.bgp::after{content:"";position:absolute;inset:0;background:rgba(35,25,19,.34);pointer-events:none}
+.bgp::after{content:"";position:absolute;inset:0;background:rgba(35,25,19,.2);pointer-events:none}
 @keyframes bgbr{from{transform:scale(1)}to{transform:scale(1.03)}}
 @keyframes bghand{from{transform:translate3d(-.45%,.35%,0) rotate(-.4deg)}to{transform:translate3d(.65%,-.45%,0) rotate(.45deg)}}
 main,footer{position:relative;z-index:1}
@@ -132,7 +134,7 @@ main,footer{position:relative;z-index:1}
 </style>
 </head>
 <body>
-<div class="bgp" aria-hidden="true"><div class="bgs"><img class="bgimg" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async" fetchpriority="high"></div></div>
+<div class="bgp" aria-hidden="true"><div class="bgc"><img class="bgimg" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async" fetchpriority="high"><video class="bgvs" src="hatter-scrub.mp4" muted playsinline preload="auto" tabindex="-1"></video></div></div>
 <header><div class="wrap"><a class="logo" href="../kezdolap/"><img src="../kepek/logo/nk-logo.png" alt="NK Hair &amp; Head Spa Salon" width="58" height="58"></a>
 <nav id="nav"><a href="../kezdolap/">Kezdőlap</a><a href="../fodraszat/">Fodrászat</a><a class="cur" href="../headspa/">Head Spa</a><a href="../szalon/">Szalon</a><a href="../ajandekutalvany/">Ajándékutalvány</a></nav>
 <div class="acts"><button class="btn o" id="pb" aria-haspopup="dialog">Árlista</button><a class="btn" id="bk" href="../idopontfoglalas/#headspa">Időpontfoglalás</a><button class="btn o" id="mb" aria-label="Menü" aria-expanded="false">Menü</button></div></div></header>
@@ -146,7 +148,7 @@ main,footer{position:relative;z-index:1}
 <div class="frame"><div class="stage" id="stage"></div><div class="dots" id="dots"></div></div>
 </div></section>
 
-<section style="padding-bottom:30px;background:linear-gradient(180deg,rgba(35,25,19,.3),rgba(35,25,19,.62) 40%,rgba(35,25,19,.62) 90%,rgba(35,25,19,.5))"><div class="wrap pres">
+<section style="padding-bottom:30px;background:linear-gradient(180deg,rgba(35,25,19,.12),rgba(35,25,19,.3) 40%,rgba(35,25,19,.3) 90%,rgba(35,25,19,.25))"><div class="wrap pres">
 <figure><img src="../kepek/02/head-spa-debrecen3.jpg" alt="Head Spa kezelés az NK Hair &amp; Head Spa Salonban" loading="lazy"></figure>
 <div><div class="eyebrow">A Head Spa élmény</div><h2>Páratlan hajfürdő, <em>lassan, figyelemmel.</em></h2>
 <p>A head spa Japánból érkezett hozzánk: egy hosszú, nyugodt hajfürdő, ahol a tisztító pakolást, a hidromasszázst és a fejbőr finom masszázsát szakértő kezek végzik. A kezelés közben a fejen lévő nyomáspontokat is megdolgozzuk, hogy az egész tested elengedhessen.</p>
@@ -154,7 +156,7 @@ main,footer{position:relative;z-index:1}
 <p>Tulajdonosunk, Kelemen Nikolett fodrász 10 éves szakmai tapasztalattal, több mint 10.000 hajjal és fejbőrrel találkozott. Foglalj időpontot egyszemélyes vagy páros kezelésünkre.</p></div>
 </div></section>
 
-<section id="kezelesek" style="background:linear-gradient(180deg,rgba(35,25,19,.5),rgba(35,25,19,.6) 45%,rgba(35,25,19,.72))"><div class="wrap">
+<section id="kezelesek" style="background:linear-gradient(180deg,rgba(35,25,19,.25),rgba(35,25,19,.34) 45%,rgba(35,25,19,.5))"><div class="wrap">
 <div class="eyebrow">Head Spa kezeléseink</div><h2>Találd meg a <em>saját pillanatodat.</em></h2>
 <p>Válassz kategóriát, nézd át a kezeléseket, és foglalj közvetlenül a kiválasztott kezelésre.</p>
 <div class="tabs" id="tabs" role="tablist"></div><div id="tp" role="tabpanel"></div></div></section>
@@ -450,12 +452,20 @@ var mb=document.getElementById('mb'),nv=document.getElementById('nav');mb.onclic
 
 
 <script>
-/* a zuhanyív a görgetéssel együtt mozog: lefelé görgetve lefelé, felfelé görgetve felfelé */
-(function(){var bs=document.querySelector('.bgs');if(!bs)return;var T=0,tk=false,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-function calc(){var vh=window.innerHeight,H=bs.offsetHeight;T=Math.min(.55*Math.max(H-vh,0),.9*vh)}
-function upd(){tk=false;var d=document.documentElement,mx=d.scrollHeight-window.innerHeight,p=rm?.5:(mx>0?Math.min(1,Math.max(0,window.pageYOffset/mx)):0);bs.style.transform='translate3d(-50%,'+(-T*(1-p)).toFixed(1)+'px,0)'}
-function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
-calc();upd();window.addEventListener('scroll',rq,{passive:true});window.addEventListener('resize',function(){calc();rq()});window.addEventListener('load',function(){calc();upd()});
+/* a zuhanyív a görgetéssel együtt mozog: a videó képkockáit a görgetés tekergeti előre-hátra */
+(function(){var c=document.querySelector('.bgc'),v=c&&c.querySelector('.bgvs');if(!v)return;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,cn=navigator.connection||{};
+if(rm||cn.saveData){v.remove();return}
+var dur=0,cur=0,tgt=0,run=false,ready=false;
+function target(){var d=document.documentElement,mx=d.scrollHeight-window.innerHeight;var p=mx>0?Math.min(1,Math.max(0,window.pageYOffset/mx)):0;return p*Math.max(0,dur-.05)}
+function step(){tgt=target();var df=tgt-cur;if(Math.abs(df)<.004){cur=tgt;run=false;if(Math.abs(v.currentTime-cur)>.004)v.currentTime=cur;return}
+cur+=df*.14;v.currentTime=cur;requestAnimationFrame(step)}
+function kick(){if(!ready)return;if(!run){run=true;requestAnimationFrame(step)}}
+function init(){dur=v.duration||0;if(!dur)return;ready=true;var pr=v.play();var fin=function(){v.pause();v.currentTime=0;c.classList.add('on');cur=0;kick()};
+if(pr&&pr.then)pr.then(fin,function(){c.classList.add('on');kick()});else fin()}
+if(v.readyState>=1)init();else v.addEventListener('loadedmetadata',init,{once:true});
+window.addEventListener('scroll',kick,{passive:true});window.addEventListener('resize',kick);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)kick()});
 })();
 </script>
 </body>
