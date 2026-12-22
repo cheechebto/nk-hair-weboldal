@@ -114,6 +114,8 @@ summary::after{content:"+";color:var(--sd)}details[open] summary::after{content:
 .bgi .b1{opacity:1;-webkit-mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 36% at 36% 56%,#000 30%,transparent 100%);transform-origin:10% 64%;animation:bghand 7s ease-in-out infinite alternate;will-change:transform}
 .bgi .bc{opacity:.9}
 .bgfill{display:none;position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(30px) brightness(.62) saturate(1.1);pointer-events:none}
+.bgwide{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}
+@media(min-aspect-ratio:1/1){.bgwide{display:block}.bgfill,.bgc{display:none!important}}
 .bgc{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,max(56.25vh,min(70vh,62vw)));transform:translateX(-50%)}
 @media(min-aspect-ratio:10/16){.bgfill{display:block}.bgc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
 .bgimg,.bgvs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;pointer-events:none}
@@ -135,7 +137,7 @@ main,footer{position:relative;z-index:1}
 </style>
 </head>
 <body>
-<div class="bgp" aria-hidden="true"><img class="bgfill" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async"><div class="bgc"><img class="bgimg" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async" fetchpriority="high"><video class="bgvs" src="hatter-scrub.mp4" muted playsinline preload="auto" tabindex="-1"></video></div></div>
+<div class="bgp" aria-hidden="true"><img class="bgfill" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async"><img class="bgwide" src="../kepek/hatter/headspa-fekvo-16x9.jpg" alt="" decoding="async" fetchpriority="high"><div class="bgc"><img class="bgimg" src="../kepek/hatter/headspa-allvany.jpg" alt="" decoding="async" fetchpriority="high"><video class="bgvs" src="hatter-scrub.mp4" muted playsinline preload="auto" tabindex="-1"></video></div></div>
 <header><div class="wrap"><a class="logo" href="../kezdolap/"><img src="../kepek/logo/nk-logo.png" alt="NK Hair &amp; Head Spa Salon" width="58" height="58"></a>
 <nav id="nav"><a href="../kezdolap/">Kezdőlap</a><a href="../fodraszat/">Fodrászat</a><a class="cur" href="../headspa/">Head Spa</a><a href="../szalon/">Szalon</a><a href="../ajandekutalvany/">Ajándékutalvány</a></nav>
 <div class="acts"><button class="btn o" id="pb" aria-haspopup="dialog">Árlista</button><a class="btn" id="bk" href="../idopontfoglalas/#headspa">Időpontfoglalás</a><button class="btn o" id="mb" aria-label="Menü" aria-expanded="false">Menü</button></div></div></header>
